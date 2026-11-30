@@ -20,6 +20,8 @@ public:
         bool disable_integrator,
         bool ground_mode);
     
+    void reset_custom_timing();
+    
     
 private:
     AP_Float _roll_ff;

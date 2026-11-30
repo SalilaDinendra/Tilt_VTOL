@@ -23,6 +23,8 @@ public:
         float scaler,
         bool disable_integrator,
         bool ground_mode);
+    
+    void reset_custom_timing();
 
  
 private:

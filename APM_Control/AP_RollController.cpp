@@ -109,7 +109,7 @@ float AP_RollController::run_custom_angle_control(int32_t desired_angle_cd, floa
 
     // 2. Define Integral Parameters 
     // (You can replace these with AP_Param variables later to tune via Mission Planner)
-    const float Ki_outer = 0.0f;   // Integral gain ##########   Successful Ki = 0.01f ###############
+    const float Ki_outer = 5.0f;   // Integral gain ##########   Successful Ki = 0.01f ###############
     const float I_max = 15.0f;     // Maximum authority of the integrator (anti-windup limit)
 
     // 3. Update Controller States
@@ -393,7 +393,7 @@ float AP_RollController::run_custom_axis_rate_control(float desired_rate_degs, f
 
 void AP_RollController::update_i(float dt, bool limit, float i_scale)
 {   
-    const float Ki =  20.0f;              //rate_pid.kI().get(); // Successful Ki = 12.0f
+    const float Ki =  12.0f;              //rate_pid.kI().get(); // Successful Ki = 12.0f
     const float Imax = rate_pid.imax();
 
     if (!is_zero(Ki) && is_positive(dt)) {
@@ -468,4 +468,11 @@ void AP_RollController::convert_pid()
     rate_pid.kP().set_and_save_ifchanged(old_d);
     rate_pid.kD().set_and_save_ifchanged(0);
     rate_pid.kIMAX().set_and_save_ifchanged(old_imax/4500.0);
+}
+
+void AP_RollController::reset_custom_timing()
+{
+#if CONFIG_HAL_BOARD == HAL_BOARD_SITL
+    last_run_ticks = 0;
+#endif
 }
