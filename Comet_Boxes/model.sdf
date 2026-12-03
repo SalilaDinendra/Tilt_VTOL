@@ -1,0 +1,1798 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sdf version="1.9">
+  <model name="comet" canonical_link="base_link">
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.950</mass>
+        <inertia>
+          <ixx>0.15798</ixx>
+          <ixy>0</ixy>
+          <ixz>0.0069325</ixz>
+          <iyy>0.2497</iyy>
+          <iyz>0</iyz>
+          <izz>0.40538</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_link_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://stallion_vtol/meshes/base_link.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="fuselage_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://stallion_vtol/meshes/base_link.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <specular>1.0 1.0 1.0</specular>
+        </material>
+      </visual>
+      <sensor name="imu_sensor" type="imu">
+        <pose degrees="true">0 0 0 180 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>1000.0</update_rate>
+      </sensor>
+      <sensor name="navsat_sensor" type="navsat">
+        <always_on>1</always_on>
+        <update_rate>1</update_rate>
+      </sensor>
+    </link>
+    <joint name="left_aileron_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>ail_L1</child>
+      <pose relative_to="base_link">-0.066607569830483798 0.294613174158045 0.0018672404470124299 -1.5712507387325001 0 0.016621148699702101</pose>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-0.17453</lower>
+          <upper>0.17453</upper>
+          <effort>5.0</effort>
+          <velocity>10.0</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.0001</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="ail_L1">
+      <pose relative_to="left_aileron_joint">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0221432664695257 1.68530908173294e-05 0.0341913987256375 0 0 0</pose>
+        <mass>0.00496161522378832</mass>
+        <inertia>
+          <ixx>1.51213391335909e-06</ixx>
+          <ixy>1.2436306101838e-07</ixy>
+          <ixz>7.89647969320211e-09</ixz>
+          <iyy>2.5596261295903e-06</iyy>
+          <iyz>-1.82174367033195e-09</iyz>
+          <izz>1.11505869646705e-06</izz>
+        </inertia>
+      </inertial>
+      <collision name="ail_L1_collision">
+        <pose>-0.0268821 0.00095579 0.03442462 -0.00175023 0.01653499 -0.13279229</pose>
+        <geometry>
+          <box>
+            <size>0.06294385 0.002 0.05881824</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="ail_L1_visual">
+        <pose>-0.0268821 0.00095579 0.03442462 -0.00175023 0.01653499 -0.13279229</pose>
+        <geometry>
+          <box>
+            <size>0.06294385 0.002 0.05881824</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>0.5 0 0.5 1</diffuse>
+          <ambient>0.5 0 0.5 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name="right_aileron_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>ail_R1</child>
+      <pose relative_to="base_link">-0.066607569830473903 -0.29467946993331501 0.00186724044692855 1.5712507387313002 3.4694469519536142e-18 -0.016621148699843599</pose>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-0.17452999999999999</lower>
+          <upper>0.17452999999999999</upper>
+          <effort>5.0</effort>
+          <velocity>10.0</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.0001</damping>
+          <friction>0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="ail_R1">
+      <pose relative_to="right_aileron_joint">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0221550453366733 -0.000162837874494831 0.0341919407876735 0 0 0</pose>
+        <mass>0.00496161522378832</mass>
+        <inertia>
+          <ixx>1.51394190874986e-06</ixx>
+          <ixy>-1.31499390993774e-07</ixy>
+          <ixz>7.76582216390838e-09</ixz>
+          <iyy>2.55909975405842e-06</iyy>
+          <iyz>1.68316702383033e-09</iyz>
+          <izz>1.11636603236991e-06</izz>
+        </inertia>
+      </inertial>
+      <collision name="ail_R1_collision">
+        <pose>-0.02683269 -0.0011319 0.03442292 0.0018645 0.0165225 0.13970627</pose>
+        <geometry>
+          <box>
+            <size>0.06288404 0.002 0.058818</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="ail_R1_visual">
+        <pose>-0.02683269 -0.0011319 0.03442292 0.0018645 0.0165225 0.13970627</pose>
+        <geometry>
+          <box>
+            <size>0.06288404 0.002 0.058818</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>0.5 0 0.5 1</diffuse>
+          <ambient>0.5 0 0.5 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name="rudder_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rudder_link</child>
+      <pose relative_to="base_link">-0.54555475481395499 -3.3147887634550998e-05 0.037070149773219201 -1.5707963267948899 -0.15622497209306102 -2.8097759167942507e-17</pose>
+      <axis>
+        <xyz>0 -1 0</xyz>
+        <limit>
+          <lower>-0.17453</lower>
+          <upper>0.17453</upper>
+          <effort>5.0</effort>
+          <velocity>10.0</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.0001</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rudder_link">
+      <pose relative_to="rudder_joint">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.011229916945811999 -0.041929603104321901 6.41312724133982e-06 0 0 0</pose>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>9.58297761308082e-06</ixx>
+          <ixy>5.1451377035893e-07</ixy>
+          <ixz>4.01652742066969e-10</ixz>
+          <iyy>7.24692454192302e-07</iyy>
+          <iyz>-2.938935702826e-10</iyz>
+          <izz>1.02865965121922e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="Rudder_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://stallion_vtol/meshes/rudder_link.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="Rudder_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://stallion_vtol/meshes/rudder_link.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0 0.5 1</diffuse>
+          <ambient>0.5 0 0.5 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name="right_elevator_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>right_elevator_link</child>
+      <pose relative_to="base_link">-0.54498354517361702 -0.062033147887634497 -0.0085005164910032394 1.5624282152385398 -0.00092232519262228519 -0.10977338213077999</pose>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-0.17453</lower>
+          <upper>0.17453</upper>
+          <effort>5.0</effort>
+          <velocity>10.0</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.0001</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="right_elevator_link">
+      <pose relative_to="right_elevator_joint">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.010885159997973799 0.00010208645186390699 0.061546719691149401 0 0 0</pose>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>1.47677679353099e-05</ixx>
+          <ixy>3.79123651968842e-08</ixy>
+          <ixz>-6.57034939305591e-07</ixz>
+          <iyy>1.54369014655413e-05</iyy>
+          <iyz>1.26141572184841e-08</iyz>
+          <izz>6.87824925063483e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name="R_Rudder_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://stallion_vtol/meshes/right_elevator_link.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="R_Rudder_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://stallion_vtol/meshes/right_elevator_link.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0 0.5 1</diffuse>
+          <ambient>0.5 0 0.5 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name="left_elevator_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>left_elevator_link</child>
+      <pose relative_to="base_link">-0.54498355996508496 0.061966852112365703 -0.0085007609369085399 1.57915619996323 -0.00092142049562800093 0.10977378072797002</pose>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-0.17453</lower>
+          <upper>0.17453</upper>
+          <effort>5.0</effort>
+          <velocity>10.0</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.0001</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="left_elevator_link">
+      <pose relative_to="left_elevator_joint">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.010884154755896699 0.00011375389881332199 -0.061398808930363501 0 0 0</pose>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>1.47684251870527e-05</ixx>
+          <ixy>3.86787392943231e-08</ixy>
+          <ixz>6.57424271748534e-07</ixz>
+          <iyy>1.5437579671593e-05</iyy>
+          <iyz>-1.29091215243954e-08</iyz>
+          <izz>6.88009330762327e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name="R_Rudder_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://stallion_vtol/meshes/left_elevator_link.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="R_Rudder_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://stallion_vtol/meshes/left_elevator_link.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.5 0 0.5 1</diffuse>
+          <ambient>0.5 0 0.5 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <link name="motor_link_left">
+      <pose degrees="true">0.125 0.30 0.0025 0 -90 0</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>9.75e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000166704</iyy>
+          <iyz>0</iyz>
+          <izz>0.000167604</izz>
+        </inertia>
+      </inertial>
+      <visual name="motor_visual">
+        <geometry>
+          <box>
+            <size>0.035 0.035 0.005</size>
+          </box>
+        </geometry>
+      </visual>
+      <visual name="propeller_visual">
+        <pose degrees="true">0 0 -0.005 0 180 0</pose>
+        <geometry>
+          <box>
+            <size>0.224 0.02 0.003</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <specular>1.0 1.0 1.0</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://alti_transition_quad/materials/textures/x8.png</albedo_map>
+              <metalness>0.5</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="motor_joint_left" type="revolute">
+      <pose degrees="true">0 0 0 0 180 0</pose>
+      <parent>base_link</parent>
+      <child>motor_link_left</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.0e-16</lower>
+          <upper>1.0e+16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.004</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="motor_link_right">
+      <pose degrees="true">0.125 -0.30 0.0025 0 -90 0</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>9.75e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000166704</iyy>
+          <iyz>0</iyz>
+          <izz>0.000167604</izz>
+        </inertia>
+      </inertial>
+      <visual name="motor_visual">
+        <geometry>
+          <box>
+            <size>0.035 0.035 0.005</size>
+          </box>
+        </geometry>
+      </visual>
+      <visual name="propeller_visual">
+        <pose degrees="true">0 0 -0.005 0 180 0</pose>
+        <geometry>
+          <box>
+            <size>0.224 0.02 0.003</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <specular>1.0 1.0 1.0</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://alti_transition_quad/materials/textures/x8.png</albedo_map>
+              <metalness>0.5</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="motor_joint_right" type="revolute">
+      <pose degrees="true">0 0 0 0 180 0</pose>
+      <parent>base_link</parent>
+      <child>motor_link_right</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-1.0e-16</lower>
+          <upper>1.0e+16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.004</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>base_link</parent_link>
+      <child_model>comet::w_R1</child_model>
+      <child_link>w_R1</child_link>
+      <detach_topic>/fault/w_R1/detach</detach_topic>
+      <attach_topic>/fault/w_R1/attach</attach_topic>
+      <output_topic>/fault/w_R1_state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>base_link</parent_link>
+      <child_model>comet::w_L1</child_model>
+      <child_link>w_L1</child_link>
+      <detach_topic>/fault/w_L1/detach</detach_topic>
+      <attach_topic>/fault/w_L1/attach</attach_topic>
+      <output_topic>/fault/w_L1_state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>base_link</parent_link>
+      <child_model>comet::w_L2</child_model>
+      <child_link>w_L2</child_link>
+      <detach_topic>/fault/w_L2/detach</detach_topic>
+      <attach_topic>/fault/w_L2/attach</attach_topic>
+      <output_topic>/fault/w_L2_state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>base_link</parent_link>
+      <child_model>comet::w_L3</child_model>
+      <child_link>w_L3</child_link>
+      <detach_topic>/fault/w_L3/detach</detach_topic>
+      <attach_topic>/fault/w_L3/attach</attach_topic>
+      <output_topic>/fault/w_L3_state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>base_link</parent_link>
+      <child_model>comet::w_L4</child_model>
+      <child_link>w_L4</child_link>
+      <detach_topic>/fault/w_L4/detach</detach_topic>
+      <attach_topic>/fault/w_L4/attach</attach_topic>
+      <output_topic>/fault/w_L4_state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_aileron_joint</joint_name>
+      <initial_position>0.0</initial_position>
+      <topic>/left_aileron_joint/cmd_pos</topic>
+      <p_gain>10</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.0</d_gain>
+      <i_max>1</i_max>
+      <i_min>-1</i_min>
+      <cmd_max>5</cmd_max>
+      <cmd_min>-5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_aileron_joint</joint_name>
+      <initial_position>0.0</initial_position>
+      <topic>/right_aileron_joint/cmd_pos</topic>
+      <p_gain>10</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.0</d_gain>
+      <i_max>1</i_max>
+      <i_min>-1</i_min>
+      <cmd_max>5</cmd_max>
+      <cmd_min>-5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>rudder_joint</joint_name>
+      <initial_position>0.0</initial_position>
+      <topic>/rudder_joint/cmd_pos</topic>
+      <p_gain>10</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.0</d_gain>
+      <i_max>1</i_max>
+      <i_min>-1</i_min>
+      <cmd_max>5</cmd_max>
+      <cmd_min>-5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_elevator_joint</joint_name>
+      <initial_position>0.0</initial_position>
+      <topic>/right_elevator_joint/cmd_pos</topic>
+      <p_gain>10</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.0</d_gain>
+      <i_max>1</i_max>
+      <i_min>-1</i_min>
+      <cmd_max>5</cmd_max>
+      <cmd_min>-5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_elevator_joint</joint_name>
+      <initial_position>0.0</initial_position>
+      <topic>/left_elevator_joint/cmd_pos</topic>
+      <p_gain>10</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.0</d_gain>
+      <i_max>1</i_max>
+      <i_min>-1</i_min>
+      <cmd_max>5</cmd_max>
+      <cmd_min>-5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.10</cda>
+      <cma>0.00</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
+      <area>0.02</area>
+      <air_density>1.2041</air_density>
+      <cp>0.084 0 0</cp>
+      <forward>0 -1 0</forward>
+      <upward>0 0 -1</upward>
+      <link_name>motor_link_left</link_name>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.10</cda>
+      <cma>0.00</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
+      <area>0.02</area>
+      <air_density>1.2041</air_density>
+      <cp>-0.084 0 0</cp>
+      <forward>0 1 0</forward>
+      <upward>0 0 -1</upward>
+      <link_name>motor_link_left</link_name>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.10</cda>
+      <cma>0.00</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
+      <area>0.02</area>
+      <air_density>1.2041</air_density>
+      <cp>0.084 0 0</cp>
+      <forward>0 1 0</forward>
+      <upward>0 0 -1</upward>
+      <link_name>motor_link_right</link_name>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.10</cda>
+      <cma>0.00</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
+      <area>0.02</area>
+      <air_density>1.2041</air_density>
+      <cp>-0.084 0 0</cp>
+      <forward>0 -1 0</forward>
+      <upward>0 0 -1</upward>
+      <link_name>motor_link_right</link_name>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.13</a0>
+      <cla>5.06</cla>
+      <cda>0.06417112299</cda>
+      <cma>-0.00095</cma>
+      <alpha_stall>0.279253</alpha_stall>
+      <cla_stall>-3.85</cla_stall>
+      <cda_stall>-0.9233984055</cda_stall>
+      <cma_stall>0</cma_stall>
+      <cp>0.0380476190565004 0.14383829969662 0.00355915738571056</cp>
+      <area>0.0650811566857285</area>
+      <air_density>1.2041</air_density>
+      <forward>1 0 0</forward>
+      <upward>0 0 1</upward>
+      <link_name>base_link</link_name>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.13</a0>
+      <cla>5.06</cla>
+      <cda>0.06417112299</cda>
+      <cma>-0.00095</cma>
+      <alpha_stall>0.279253</alpha_stall>
+      <cla_stall>-3.85</cla_stall>
+      <cda_stall>-0.9233984055</cda_stall>
+      <cma_stall>0</cma_stall>
+      <cp>0.0179485324694015 0.328026882314574 0.00296958745082522</cp>
+      <area>0.0112462251700977</area>
+      <air_density>1.2041</air_density>
+      <forward>1 0 0</forward>
+      <upward>0 0 1</upward>
+      <link_name>base_link</link_name>
+      <control_joint_name>left_aileron_joint</control_joint_name>
+      <control_joint_rad_to_cl>1.96050742274255</control_joint_rad_to_cl>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.13</a0>
+      <cla>5.06</cla>
+      <cda>0.06417112299</cda>
+      <cma>-0.00095</cma>
+      <alpha_stall>0.279253</alpha_stall>
+      <cla_stall>-3.85</cla_stall>
+      <cda_stall>-0.9233984055</cda_stall>
+      <cma_stall>0</cma_stall>
+      <cp>0.0380476190565004 -0.143904595471888 0.00355915738571056</cp>
+      <area>0.0650811566857285</area>
+      <air_density>1.2041</air_density>
+      <forward>1 0 0</forward>
+      <upward>0 0 1</upward>
+      <link_name>base_link</link_name>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.13</a0>
+      <cla>5.06</cla>
+      <cda>0.06417112299</cda>
+      <cma>-0.00095</cma>
+      <alpha_stall>0.279253</alpha_stall>
+      <cla_stall>-3.85</cla_stall>
+      <cda_stall>-0.9233984055</cda_stall>
+      <cma_stall>0</cma_stall>
+      <cp>0.0179485324694015 -0.328093178089842 0.00296958745082522</cp>
+      <area>0.0112462251700977</area>
+      <air_density>1.2041</air_density>
+      <forward>1 0 0</forward>
+      <upward>0 0 1</upward>
+      <link_name>base_link</link_name>
+      <control_joint_name>right_aileron_joint</control_joint_name>
+      <control_joint_rad_to_cl>-1.96050742274255</control_joint_rad_to_cl>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.13</a0>
+      <cla>3.7</cla>
+      <cda>0.06417112299</cda>
+      <cma>0</cma>
+      <alpha_stall>0.3391428111</alpha_stall>
+      <cla_stall>-3.85</cla_stall>
+      <cda_stall>-0.9233984055</cda_stall>
+      <cma_stall>0</cma_stall>
+      <cp>-0.486132361362505 0.09816862454865 -0.00907721387708821</cp>
+      <area>0.027213039372542</area>
+      <air_density>1.2041</air_density>
+      <forward>1 0 0</forward>
+      <upward>0 0 1</upward>
+      <link_name>base_link</link_name>
+      <control_joint_name>left_elevator_joint</control_joint_name>
+      <control_joint_rad_to_cl>-2.0</control_joint_rad_to_cl>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.13</a0>
+      <cla>3.7</cla>
+      <cda>0.06417112299</cda>
+      <cma>0</cma>
+      <alpha_stall>0.3391428111</alpha_stall>
+      <cla_stall>-3.85</cla_stall>
+      <cda_stall>-0.9233984055</cda_stall>
+      <cma_stall>0</cma_stall>
+      <cp>-0.486132361362505 -0.098234920323918 -0.00907721387708821</cp>
+      <area>0.027213039372542</area>
+      <air_density>1.2041</air_density>
+      <forward>1 0 0</forward>
+      <upward>0 0 1</upward>
+      <link_name>base_link</link_name>
+      <control_joint_name>right_elevator_joint</control_joint_name>
+      <control_joint_rad_to_cl>-2.0</control_joint_rad_to_cl>
+    </plugin>
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0.0</a0>
+      <cla>3.7</cla>
+      <cda>0.06417112299</cda>
+      <cma>0</cma>
+      <alpha_stall>0.3391428111</alpha_stall>
+      <cla_stall>-3.85</cla_stall>
+      <cda_stall>-0.9233984055</cda_stall>
+      <cma_stall>0</cma_stall>
+      <cp>-0.487399880689508 -3.31478876340052e-05 0.0684118814091876</cp>
+      <area>0.0212953384443563</area>
+      <air_density>1.2041</air_density>
+      <forward>1 0 0</forward>
+      <upward>0 -1 0</upward>
+      <link_name>base_link</link_name>
+      <control_joint_name>rudder_joint</control_joint_name>
+      <control_joint_rad_to_cl>-2.0</control_joint_rad_to_cl>
+    </plugin>
+    <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
+      <fdm_addr>127.0.0.1</fdm_addr>
+      <fdm_port_in>9002</fdm_port_in>
+      <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
+      <lock_step>1</lock_step>
+      <have_32_channels>0</have_32_channels>
+      <modelXYZToAirplaneXForwardZDown>0 0 0 3.141593 0 0</modelXYZToAirplaneXForwardZDown>
+      <gazeboXYZToNED>0 0 0 3.141593 0 1.57079632</gazeboXYZToNED>
+      <imuName>base_link::imu_sensor</imuName>
+      <control channel="0">
+        <jointName>left_aileron_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/left_aileron_joint/cmd_pos</cmd_topic>
+      </control>
+      <control channel="0">
+        <jointName>right_aileron_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/right_aileron_joint/cmd_pos</cmd_topic>
+      </control>
+      <control channel="1">
+        <jointName>left_elevator_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/left_elevator_joint/cmd_pos</cmd_topic>
+      </control>
+      <control channel="1">
+        <jointName>right_elevator_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/right_elevator_joint/cmd_pos</cmd_topic>
+      </control>
+      <control channel="2">
+        <jointName>motor_joint_left</jointName>
+        <multiplier>1000</multiplier>
+        <offset>0</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>VELOCITY</type>
+        <p_gain>0.20</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>5.0</cmd_max>
+        <cmd_min>-5.0</cmd_min>
+      </control>
+      <control channel="2">
+        <jointName>motor_joint_right</jointName>
+        <multiplier>1000</multiplier>
+        <offset>0</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>VELOCITY</type>
+        <p_gain>0.20</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>5.0</cmd_max>
+        <cmd_min>-5.0</cmd_min>
+      </control>
+      <control channel="3">
+        <jointName>rudder_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/rudder_joint/cmd_pos</cmd_topic>
+      </control>
+      <control channel="0">
+        <jointName>w_L1::left_aileron_2_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/left_aileron_2_joint/cmd_pos</cmd_topic>
+      </control>
+      <control channel="0">
+        <jointName>w_L2::left_aileron_3_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/left_aileron_3_joint/cmd_pos</cmd_topic>
+      </control>
+      <control channel="0">
+        <jointName>w_L3::left_aileron_4_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/left_aileron_4_joint/cmd_pos</cmd_topic>
+      </control>
+      <control channel="0">
+        <jointName>w_R1::right_aileron_2_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/right_aileron_2_joint/cmd_pos</cmd_topic>
+      </control>
+      <control channel="0">
+        <jointName>w_R2::right_aileron_3_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/right_aileron_3_joint/cmd_pos</cmd_topic>
+      </control>
+      <control channel="0">
+        <jointName>w_R3::right_aileron_4_joint</jointName>
+        <multiplier>1.0471976</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/right_aileron_4_joint/cmd_pos</cmd_topic>
+      </control>
+    </plugin>
+    <model name="w_L1" canonical_link="w_L1">
+      <pose relative_to="base_link">-0.0039855301977258003 0.35746685211236601 0.00042489744668512599 1.5707963267949003 0 0</pose>
+      <link name="w_L1">
+        <inertial>
+          <pose>0.0021708085102736 0.00216349490530953 -0.0160907142592127 0 0 0</pose>
+          <mass>0.0654490814828875</mass>
+          <inertia>
+            <ixx>8.27743000070434e-06</ixx>
+            <ixy>3.42206042018464e-06</ixy>
+            <ixz>-4.80936496024492e-07</ixz>
+            <iyy>7.39550961524252e-05</iyy>
+            <iyz>-1.57179744594738e-08</iyz>
+            <izz>7.07133874392514e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="w_L1">
+          <pose>0.00352858 0.00156782 -0.01624998 0 0 -0.05095736</pose>
+          <geometry>
+            <box>
+              <size>0.1200848 0.004 0.03149996</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+          </material>
+        </visual>
+        <collision name="w_L1">
+          <pose>0.00352858 0.00156782 -0.01624998 0 0 -0.05095736</pose>
+          <geometry>
+            <box>
+              <size>0.1200848 0.004 0.03149996</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+        <a0>0.13</a0>
+        <cla>5.06</cla>
+        <cda>0.06417112299</cda>
+        <cma>-0.00095</cma>
+        <alpha_stall>0.279253</alpha_stall>
+        <cla_stall>-3.85</cla_stall>
+        <cda_stall>-0.9233984055</cda_stall>
+        <cma_stall>0</cma_stall>
+        <cp>0.0169225108690668 0.0024954234572414 -0.0165258983452859</cp>
+        <area>0.005969760882509</area>
+        <air_density>1.2041</air_density>
+        <forward>1 0 0</forward>
+        <upward>0 1 -3.60822483003176e-15</upward>
+        <link_name>w_L1</link_name>
+        <control_joint_name>left_aileron_2_joint</control_joint_name>
+        <control_joint_rad_to_cl>1.98278803019676</control_joint_rad_to_cl>
+      </plugin>
+      <link name="ail_L2">
+        <pose relative_to="__model__">-0.06301215503779681 -0.0008120148746301639 -0.001072749282993002 0 0 0</pose>
+        <inertial>
+          <pose>-0.0228217619187893 0.0022029391837286 -0.0161435520013665 0 0 0</pose>
+          <mass>0.00263747901008131</mass>
+          <inertia>
+            <ixx>2.4977129000719e-07</ixx>
+            <ixy>-6.48757605098989e-08</ixy>
+            <ixz>-2.09635468046731e-09</ixz>
+            <iyy>7.94047154307094e-07</iyy>
+            <iyz>-5.49891448171937e-11</iyz>
+            <izz>5.79524669236135e-07</izz>
+          </inertia>
+        </inertial>
+        <visual name="ail_L2_visual">
+          <pose>-0.02746057 0.00127197 -0.01619104 0 0 0.13280568</pose>
+          <geometry>
+            <box>
+              <size>0.06219324 0.002 0.03152797</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.5 0 0.5 1</diffuse>
+            <ambient>0.5 0 0.5 1</ambient>
+          </material>
+        </visual>
+        <collision name="ail_L2_collision">
+          <pose>-0.02746057 0.00127197 -0.01619104 0 0 0.13280568</pose>
+          <geometry>
+            <box>
+              <size>0.06219324 0.002 0.03152797</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="left_aileron_2_joint" type="revolute">
+        <parent>w_L1</parent>
+        <child>ail_L2</child>
+        <pose relative_to="__model__">-0.06301215503779681 -0.0008120148746301639 -0.001072749282993002 0 0 0</pose>
+        <axis>
+          <xyz>0.016620385125998199 0.000454411921956241 0.99986176860007403</xyz>
+          <limit>
+            <lower>-0.17453</lower>
+            <upper>0.17453</upper>
+            <effort>5.0</effort>
+            <velocity>10.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.0001</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>left_aileron_2_joint</joint_name>
+        <initial_position>0.0</initial_position>
+        <topic>/left_aileron_2_joint/cmd_pos</topic>
+        <p_gain>10</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.0</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>5</cmd_max>
+        <cmd_min>-5</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    </model>
+    <model name="w_L2" canonical_link="w_L2">
+      <pose relative_to="base_link">-0.0039855301977258003 0.38996685211236598 0.00042489744668523902 1.5707963267949003 0 0</pose>
+      <link name="w_L2">
+        <inertial>
+          <pose>-0.00186134331160092 0.00203078902151646 -0.0318303092435937 0 0 0</pose>
+          <mass>0.119606325897181</mass>
+          <inertia>
+            <ixx>4.63707014175786e-05</ixx>
+            <ixy>5.84587455526058e-06</ixy>
+            <ixz>-3.52129004799443e-06</ixz>
+            <iyy>0.000155273442622115</iyy>
+            <iyz>-1.16071342840057e-07</iyz>
+            <izz>0.000117508034967545</izz>
+          </inertia>
+        </inertial>
+        <visual name="w_L2_visual">
+          <pose>-0.00034975 0.0014507 -0.03249999 0 0 -0.05307543</pose>
+          <geometry>
+            <box>
+              <size>0.11395129 0.004 0.06399999</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+          </material>
+        </visual>
+        <collision name="w_L2_collision">
+          <pose>-0.00034975 0.0014507 -0.03249999 0 0 -0.05307543</pose>
+          <geometry>
+            <box>
+              <size>0.11395129 0.004 0.06399999</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+        <a0>0.13</a0>
+        <cla>5.06</cla>
+        <cda>0.06417112299</cda>
+        <cma>-0.00095</cma>
+        <alpha_stall>0.279253</alpha_stall>
+        <cla_stall>-3.85</cla_stall>
+        <cda_stall>-0.9233984055</cda_stall>
+        <cma_stall>0</cma_stall>
+        <cp>0.0120742028345378 0.00231769444878931 -0.0325724603579946</cp>
+        <area>0.0114898749550657</area>
+        <air_density>1.2041</air_density>
+        <forward>1 0 0</forward>
+        <upward>0 1 -3.60822483003176e-15</upward>
+        <link_name>w_L2</link_name>
+        <control_joint_name>left_aileron_3_joint</control_joint_name>
+        <control_joint_rad_to_cl>2.03474370124329</control_joint_rad_to_cl>
+      </plugin>
+      <link name="ail_L3">
+        <pose relative_to="__model__">-0.0637038645654919 -0.0003249620134266153 -0.00106173691633904 0 0 0</pose>
+        <inertial>
+          <pose>-0.0226105717434082 0.00169563442511276 -0.0322656475867925 0 0 0</pose>
+          <mass>0.0051417579852833</mass>
+          <inertia>
+            <ixx>1.84361851350433e-06</ixx>
+            <ixy>-1.22930842407533e-07</ixy>
+            <ixz>-1.78153791096305e-08</ixz>
+            <iyy>2.87428339460591e-06</iyy>
+            <iyz>-5.07657902259518e-10</iyz>
+            <izz>1.09755994785513e-06</izz>
+          </inertia>
+        </inertial>
+        <visual name="ail_L3_visual">
+          <pose>-0.02718368 0.0007791 -0.03245176 0 0 0.13302025</pose>
+          <geometry>
+            <box>
+              <size>0.06141722 0.002 0.06402745</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.5 0 0.5 1</diffuse>
+            <ambient>0.5 0 0.5 1</ambient>
+          </material>
+        </visual>
+        <collision name="ail_L3_collision">
+          <pose>-0.02718368 0.0007791 -0.03245176 0 0 0.13302025</pose>
+          <geometry>
+            <box>
+              <size>0.06141722 0.002 0.06402745</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="left_aileron_3_joint" type="revolute">
+        <parent>w_L2</parent>
+        <child>ail_L3</child>
+        <pose relative_to="__model__">-0.0637038645654919 -0.0003249620134266153 -0.00106173691633904 0 0 0</pose>
+        <axis>
+          <xyz>0.016620385125998199 0.000454411921956241 0.99986176860007403</xyz>
+          <limit>
+            <lower>-0.17453</lower>
+            <upper>0.17453</upper>
+            <effort>5.0</effort>
+            <velocity>10.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.0001</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>left_aileron_3_joint</joint_name>
+        <initial_position>0.0</initial_position>
+        <topic>/left_aileron_3_joint/cmd_pos</topic>
+        <p_gain>10</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.0</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>5</cmd_max>
+        <cmd_min>-5</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    </model>
+    <model name="w_L3" canonical_link="w_L3">
+      <pose relative_to="base_link">-0.0039855301977258003 0.45496685211236598 0.00042489744668546599 1.5707963267949003 0 0</pose>
+      <link name="w_L3">
+        <inertial>
+          <pose>-0.0124726308215033 0.00173094736581602 -0.0334890285217716 0 0 0</pose>
+          <mass>0.113131070475432</mass>
+          <inertia>
+            <ixx>4.52000698562853e-05</ixx>
+            <ixy>3.60825251915159e-06</ixy>
+            <ixz>-1.64529943035974e-05</ixz>
+            <iyy>0.000170085266336049</iyy>
+            <iyz>-4.09096344372656e-07</iyz>
+            <izz>0.00013201191460321</izz>
+          </inertia>
+        </inertial>
+        <visual name="w_L3_visual">
+          <pose>-0.00485187 0.00133642 -0.02409051 0 0 -0.05594632</pose>
+          <geometry>
+            <box>
+              <size>0.10683263 0.004 0.04718102</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+          </material>
+        </visual>
+        <visual name="w_L3_visual_outboard_plate">
+          <pose>-0.03913744 0.00038752 -0.05609048 0 0 0.01622698</pose>
+          <geometry>
+            <box>
+              <size>0.16613324 0.004 0.01681891</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+          </material>
+        </visual>
+        <collision name="w_L3_collision">
+          <pose>-0.00485187 0.00133642 -0.02409051 0 0 -0.05594632</pose>
+          <geometry>
+            <box>
+              <size>0.10683263 0.004 0.04718102</size>
+            </box>
+          </geometry>
+        </collision>
+      <collision name="w_L3_collision_outboard_plate">
+          <pose>-0.03913744 0.00038752 -0.05609048 0 0 0.01622698</pose>
+          <geometry>
+            <box>
+              <size>0.16613324 0.004 0.01681891</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+        <a0>0.13</a0>
+        <cla>5.06</cla>
+        <cda>0.06417112299</cda>
+        <cma>-0.00095</cma>
+        <alpha_stall>0.279253</alpha_stall>
+        <cla_stall>-3.85</cla_stall>
+        <cda_stall>-0.9233984055</cda_stall>
+        <cma_stall>0</cma_stall>
+        <cp>0.00678719050446959 0.00212018444092722 -0.0217535095008856</cp>
+        <area>0.0072807911762223</area>
+        <air_density>1.2041</air_density>
+        <forward>1 0 0</forward>
+        <upward>0 1 -3.60822483003176e-15</upward>
+        <link_name>w_L3</link_name>
+        <control_joint_name>left_aileron_4_joint</control_joint_name>
+        <control_joint_rad_to_cl>2.06697694626014</control_joint_rad_to_cl>
+      </plugin>
+      <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+        <a0>0.13</a0>
+        <cla>5.06</cla>
+        <cda>0.06417112299</cda>
+        <cma>-0.00095</cma>
+        <alpha_stall>0.279253</alpha_stall>
+        <cla_stall>-3.85</cla_stall>
+        <cda_stall>-0.9233984055</cda_stall>
+        <cma_stall>0</cma_stall>
+        <cp>0.00491347947696155 0.00185132694088485 -0.0548704030117988</cp>
+        <area>0.0033458360736425</area>
+        <air_density>1.2041</air_density>
+        <forward>1 0 0</forward>
+        <upward>0 1 -3.60822483003176e-15</upward>
+        <link_name>w_L3</link_name>
+      </plugin>
+      <link name="ail_L4">
+        <pose relative_to="__model__">-0.06508728362088191 0.0006491437089805602 -0.001039712183031005 0 0 0</pose>
+        <inertial>
+          <pose>-0.0217811347075231 0.000710828198576382 -0.0210871300318313 0 0 0</pose>
+          <mass>0.00325914778084708</mass>
+          <inertia>
+            <ixx>5.08682409673129e-07</ixx>
+            <ixy>-7.5959006146559e-08</ixy>
+            <ixz>-4.6470748591659e-09</ixz>
+            <iyy>1.14376748584582e-06</iyy>
+            <iyz>-1.2920709513819e-10</iyz>
+            <izz>6.76424069246518e-07</izz>
+          </inertia>
+        </inertial>
+        <visual name="ail_L4_visual">
+          <pose>-0.0262628 -0.00019363 -0.02116857 0 0 0.13262337</pose>
+          <geometry>
+            <box>
+              <size>0.06054627 0.002 0.0414172</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.5 0 0.5 1</diffuse>
+            <ambient>0.5 0 0.5 1</ambient>
+          </material>
+        </visual>
+        <collision name="ail_L4_collision">
+          <pose>-0.0262628 -0.00019363 -0.02116857 0 0 0.13262337</pose>
+          <geometry>
+            <box>
+              <size>0.06054627 0.002 0.0414172</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="left_aileron_4_joint" type="revolute">
+        <parent>w_L3</parent>
+        <child>ail_L4</child>
+        <pose relative_to="__model__">-0.06508728362088191 0.0006491437089805602 -0.001039712183031005 0 0 0</pose>
+        <axis>
+          <xyz>0.016620385125998199 0.000454411921956241 0.99986176860007403</xyz>
+          <limit>
+            <lower>-0.17453</lower>
+            <upper>0.17453</upper>
+            <effort>5.0</effort>
+            <velocity>10.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.0001</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>left_aileron_4_joint</joint_name>
+        <initial_position>0.0</initial_position>
+        <topic>/left_aileron_4_joint/cmd_pos</topic>
+        <p_gain>10</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.0</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>5</cmd_max>
+        <cmd_min>-5</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    </model>
+    <model name="w_L4" canonical_link="w_L4">
+      <pose relative_to="base_link">-0.0039855000000000003 0.51997000000000004 0.00042489999999999997 1.5708 0 0</pose>
+      <link name="w_L4">
+        <inertial>
+          <pose>-0.0319478173373288 0.00123089678777049 -0.0623048796649265 0 0 0</pose>
+          <mass>0.2268135221445</mass>
+          <inertia>
+            <ixx>0.000323619839624649</ixx>
+            <ixy>1.33463763786277e-06</ixy>
+            <ixz>-2.79579705921089e-05</ixz>
+            <iyy>0.000631778331994688</iyy>
+            <iyz>-8.23770354468484e-07</iyz>
+            <izz>0.00031924076023606</izz>
+          </inertia>
+        </inertial>
+        <visual name="w_L4_visual">
+          <pose>-0.04439171 0.00026377 -0.06499994 -0.00000367 0.00000006 0.01628535</pose>
+          <geometry>
+            <box>
+              <size>0.15557441 0.004 0.12899998</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+          </material>
+        </visual>
+        <collision name="w_L4_collision">
+          <pose>-0.04439171 0.00026377 -0.06499994 -0.00000367 0.00000006 0.01628535</pose>
+          <geometry>
+            <box>
+              <size>0.15557441 0.004 0.12899998</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+        <a0>0.13</a0>
+        <cla>5.06</cla>
+        <cda>0.06417112299</cda>
+        <cma>-0.00095</cma>
+        <alpha_stall>0.279253</alpha_stall>
+        <cla_stall>-3.85</cla_stall>
+        <cda_stall>-0.9233984055</cda_stall>
+        <cma_stall>0</cma_stall>
+        <cp>-0.00509682025749494 0.00182036353237668 -0.0637195865240372</cp>
+        <area>0.0203680880145802</area>
+        <air_density>1.2041</air_density>
+        <forward>1 0 0</forward>
+        <upward>0 0.999999999993254 -3.67320510330504e-06</upward>
+        <link_name>w_L4</link_name>
+      </plugin>
+    </model>
+    <model name="w_R1" canonical_link="w_R1">
+      <pose relative_to="base_link">-0.0039855301977258003 -0.35753314788763402 0.00042489744668262999 1.5707963267949003 0 0</pose>
+      <link name="w_R1">
+        <inertial>
+          <pose>0.00216916709736908 0.00216349117597446 0.0160907212458643 0 0 0</pose>
+          <mass>0.0654490814828875</mass>
+          <inertia>
+            <ixx>8.27742905143619e-06</ixx>
+            <ixy>3.42205593035708e-06</ixy>
+            <ixz>4.80940411312668e-07</ixz>
+            <iyy>7.39587118667034e-05</iyy>
+            <iyz>1.5717601072933e-08</iyz>
+            <izz>7.07172041107926e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="w_R1_visual">
+          <pose>0.00352858 0.00156748 0.01624998 0 0 -0.05094607</pose>
+          <geometry>
+            <box>
+              <size>0.12008473 0.004 0.03149996</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+          </material>
+        </visual>
+        <collision name="w_R1_collision">
+          <pose>0.00352858 0.00156748 0.01624998 0 0 -0.05094607</pose>
+          <geometry>
+            <box>
+              <size>0.12008473 0.004 0.03149996</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+        <parent_link>w_R1</parent_link>
+        <child_model>comet::w_R2</child_model>
+        <child_link>w_R2</child_link>
+        <detach_topic>/fault/w_R2/detach</detach_topic>
+        <attach_topic>/fault/w_R2/attach</attach_topic>
+        <output_topic>/fault/w_R2_state</output_topic>
+      </plugin>
+      <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+        <a0>0.13</a0>
+        <cla>5.06</cla>
+        <cda>0.06417112299</cda>
+        <cma>-0.00095</cma>
+        <alpha_stall>0.279253</alpha_stall>
+        <cla_stall>-3.85</cla_stall>
+        <cda_stall>-0.9233984055</cda_stall>
+        <cma_stall>0</cma_stall>
+        <cp>0.0169225108690668 0.00249542345724402 0.0165258983452859</cp>
+        <area>0.005969760882509</area>
+        <air_density>1.2041</air_density>
+        <forward>1 0 0</forward>
+        <upward>0 1 -3.60822483003176e-15</upward>
+        <link_name>w_R1</link_name>
+        <control_joint_name>right_aileron_2_joint</control_joint_name>
+        <control_joint_rad_to_cl>-1.98278803019676</control_joint_rad_to_cl>
+      </plugin>
+      <link name="ail_R2">
+        <pose relative_to="__model__">-0.0659904937273478 0.001121642086341104 0.001022959944200985 0 0 0</pose>
+        <inertial>
+          <pose>-0.0198176376724836 0.000135434652369197 0.0161934922321062 0 0 0</pose>
+          <mass>0.00263747901008131</mass>
+          <inertia>
+            <ixx>2.50664755449565e-07</ixx>
+            <ixy>-6.82722542762168e-08</ixy>
+            <ixz>2.10831413291551e-09</ixz>
+            <iyy>7.92743063464646e-07</iyy>
+            <iyz>6.06324658378713e-11</iyz>
+            <izz>5.79096162515494e-07</izz>
+          </inertia>
+        </inertial>
+        <visual name="ail_R2_visual">
+          <pose>-0.02439002 -0.00081926 0.01623987 0 0 0.13883493</pose>
+          <geometry>
+            <box>
+              <size>0.06203351 0.002 0.0315277</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.5 0 0.5 1</diffuse>
+            <ambient>0.5 0 0.5 1</ambient>
+          </material>
+        </visual>
+        <collision name="ail_R2_collision">
+          <pose>-0.02439002 -0.00081926 0.01623987 0 0 0.13883493</pose>
+          <geometry>
+            <box>
+              <size>0.06203351 0.002 0.0315277</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="right_aileron_2_joint" type="revolute">
+        <parent>w_R1</parent>
+        <child>ail_R2</child>
+        <pose relative_to="__model__">-0.0659904937273478 0.001121642086341104 0.001022959944200985 0 0 0</pose>
+        <axis>
+          <xyz>0.0166203851261396 0.00045441192074517899 -0.99986176860007203</xyz>
+          <limit>
+            <lower>-0.17452999999999999</lower>
+            <upper>0.17452999999999999</upper>
+            <effort>5.0</effort>
+            <velocity>10.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.0001</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>right_aileron_2_joint</joint_name>
+        <initial_position>0.0</initial_position>
+        <topic>/right_aileron_2_joint/cmd_pos</topic>
+        <p_gain>10</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.0</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>5</cmd_max>
+        <cmd_min>-5</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    </model>
+    <model name="w_R2" canonical_link="w_R2">
+      <pose relative_to="base_link">-0.0039855301977258003 -0.39003314788763399 0.00042489744668251599 1.5707963267949003 0 0</pose>
+      <link name="w_R2">
+        <inertial>
+          <pose>-0.00186437845424967 0.00203077935284004 0.0318303679970159 0 0 0</pose>
+          <mass>0.119606325897181</mass>
+          <inertia>
+            <ixx>4.63695842501164e-05</ixx>
+            <ixy>5.8458646720479e-06</ixy>
+            <ixz>3.52134247511405e-06</ixz>
+            <iyy>0.000155284125886858</iyy>
+            <iyz>1.16066007404666e-07</iyz>
+            <izz>0.000117520539668338</izz>
+          </inertia>
+        </inertial>
+        <visual name="w_R2_visual">
+          <pose>-0.00034975 0.00145009 0.03249999 0 0 -0.05305382</pose>
+          <geometry>
+            <box>
+              <size>0.11395116 0.004 0.06399999</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+          </material>
+        </visual>
+        <collision name="w_R2_collision">
+          <pose>-0.00034975 0.00145009 0.03249999 0 0 -0.05305382</pose>
+          <geometry>
+            <box>
+              <size>0.11395116 0.004 0.06399999</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+        <parent_link>w_R2</parent_link>
+        <child_model>comet::w_R3</child_model>
+        <child_link>w_R3</child_link>
+        <detach_topic>/fault/w_R3/detach</detach_topic>
+        <attach_topic>/fault/w_R3/attach</attach_topic>
+        <output_topic>/fault/w_R3_state</output_topic>
+      </plugin>
+      <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+        <a0>0.13</a0>
+        <cla>5.06</cla>
+        <cda>0.06417112299</cda>
+        <cma>-0.00095</cma>
+        <alpha_stall>0.279253</alpha_stall>
+        <cla_stall>-3.85</cla_stall>
+        <cda_stall>-0.9233984055</cda_stall>
+        <cma_stall>0</cma_stall>
+        <cp>0.0120742028345378 0.00231769444879226 0.0325724603579945</cp>
+        <area>0.0114898749550657</area>
+        <air_density>1.2041</air_density>
+        <forward>1 0 0</forward>
+        <upward>0 1 -3.60822483003176e-15</upward>
+        <link_name>w_R2</link_name>
+        <control_joint_name>right_aileron_3_joint</control_joint_name>
+        <control_joint_rad_to_cl>-2.03474370124329</control_joint_rad_to_cl>
+      </plugin>
+      <link name="ail_R3">
+        <pose relative_to="__model__">-0.06601057162574001 0.001172644443979128 0.001022913723207008 0 0 0</pose>
+        <inertial>
+          <pose>-0.0202880169319614 7.11032733362415e-05 0.0323037288956434 0 0 0</pose>
+          <mass>0.0051417579852833</mass>
+          <inertia>
+            <ixx>1.84541627656927e-06</ixx>
+            <ixy>-1.29737581796384e-07</ixy>
+            <ixz>1.76930111928789e-08</ixz>
+            <iyy>2.87354764643562e-06</iyy>
+            <iyz>4.26621520157661e-10</iyz>
+            <izz>1.09853371421803e-06</izz>
+          </inertia>
+        </inertial>
+        <visual name="ail_R3_visual">
+          <pose>-0.02479339 -0.00086995 0.03248962 0 0 0.13929358</pose>
+          <geometry>
+            <box>
+              <size>0.06125557 0.002 0.06402718</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.5 0 0.5 1</diffuse>
+            <ambient>0.5 0 0.5 1</ambient>
+          </material>
+        </visual>
+        <collision name="ail_R3_collision">
+          <pose>-0.02479339 -0.00086995 0.03248962 0 0 0.13929358</pose>
+          <geometry>
+            <box>
+              <size>0.06125557 0.002 0.06402718</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="right_aileron_3_joint" type="revolute">
+        <parent>w_R2</parent>
+        <child>ail_R3</child>
+        <pose relative_to="__model__">-0.06601057162574001 0.001172644443979128 0.001022913723207008 0 0 0</pose>
+        <axis>
+          <xyz>0.0166203851261396 0.00045441192074517899 -0.99986176860007203</xyz>
+          <limit>
+            <lower>-0.17452999999999999</lower>
+            <upper>0.17452999999999999</upper>
+            <effort>5.0</effort>
+            <velocity>10.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.0001</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>right_aileron_3_joint</joint_name>
+        <initial_position>0.0</initial_position>
+        <topic>/right_aileron_3_joint/cmd_pos</topic>
+        <p_gain>10</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.0</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>5</cmd_max>
+        <cmd_min>-5</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    </model>
+    <model name="w_R3" canonical_link="w_R3">
+      <pose relative_to="base_link">-0.0039855301977258003 -0.45503314788763399 0.00042489744668228901 1.5707963267949003 0 0</pose>
+      <link name="w_R3">
+        <inertial>
+          <pose>-0.0124711561278988 0.00173535717307819 0.0334915150906582 0 0 0</pose>
+          <mass>0.113131070475432</mass>
+          <inertia>
+            <ixx>4.51996496793684e-05</ixx>
+            <ixy>3.59815521714134e-06</ixy>
+            <ixz>1.64303744975562e-05</ixz>
+            <iyy>0.000170072355694141</iyy>
+            <iyz>4.05555415398949e-07</iyz>
+            <izz>0.000132001295966809</izz>
+          </inertia>
+        </inertial>
+        <visual name="w_R3_visual">
+          <pose>-0.00485239 0.00133858 0.02409045 0 0 -0.05583911</pose>
+          <geometry>
+            <box>
+              <size>0.10683093 0.004 0.0471809</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+          </material>
+        </visual>
+        <visual name="w_R3_visual_outboard_plate">
+          <pose>-0.03913705 0.00040154 0.05609042 0 0 0.01623236</pose>
+          <geometry>
+            <box>
+              <size>0.16613146 0.004 0.01681903</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+          </material>
+        </visual>
+        <collision name="w_R3_collision">
+          <pose>-0.00485239 0.00133858 0.02409045 0 0 -0.05583911</pose>
+          <geometry>
+            <box>
+              <size>0.10683093 0.004 0.0471809</size>
+            </box>
+          </geometry>
+        </collision>
+      <collision name="w_R3_collision_outboard_plate">
+          <pose>-0.03913705 0.00040154 0.05609042 0 0 0.01623236</pose>
+          <geometry>
+            <box>
+              <size>0.16613146 0.004 0.01681903</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+        <parent_link>w_R3</parent_link>
+        <child_model>comet::w_R4</child_model>
+        <child_link>w_R4</child_link>
+        <detach_topic>/fault/w_R4/detach</detach_topic>
+        <attach_topic>/fault/w_R4/attach</attach_topic>
+        <output_topic>/fault/w_R4_state</output_topic>
+      </plugin>
+      <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+        <a0>0.13</a0>
+        <cla>5.06</cla>
+        <cda>0.06417112299</cda>
+        <cma>-0.00095</cma>
+        <alpha_stall>0.279253</alpha_stall>
+        <cla_stall>-3.85</cla_stall>
+        <cda_stall>-0.9233984055</cda_stall>
+        <cma_stall>0</cma_stall>
+        <cp>0.00678719050446959 0.00212018444093055 0.0217535095008856</cp>
+        <area>0.0072807911762223</area>
+        <air_density>1.2041</air_density>
+        <forward>1 0 0</forward>
+        <upward>0 1 -3.60822483003176e-15</upward>
+        <link_name>w_R3</link_name>
+        <control_joint_name>right_aileron_4_joint</control_joint_name>
+        <control_joint_rad_to_cl>-2.06697694626014</control_joint_rad_to_cl>
+      </plugin>
+      <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+        <a0>0.13</a0>
+        <cla>5.06</cla>
+        <cda>0.06417112299</cda>
+        <cma>-0.00095</cma>
+        <alpha_stall>0.279253</alpha_stall>
+        <cla_stall>-3.85</cla_stall>
+        <cda_stall>-0.9233984055</cda_stall>
+        <cma_stall>0</cma_stall>
+        <cp>0.00491347947696155 0.00185132694088842 0.0548704030117987</cp>
+        <area>0.0033458360736425</area>
+        <air_density>1.2041</air_density>
+        <forward>1 0 0</forward>
+        <upward>0 1 -3.60822483003176e-15</upward>
+        <link_name>w_R3</link_name>
+      </plugin>
+      <link name="ail_R4">
+        <pose relative_to="__model__">-0.06605072742252441 0.001274649159255235 0.001022821281219 0 0 0</pose>
+        <inertial>
+          <pose>-0.0207936399906872 -4.7909409742271e-05 0.0210964524840807 0 0 0</pose>
+          <mass>0.00325914778084708</mass>
+          <inertia>
+            <ixx>5.09664907635868e-07</ixx>
+            <ixy>-7.98154407836735e-08</ixy>
+            <ixz>4.88086358158492e-09</ixz>
+            <iyy>1.14165698912383e-06</iyy>
+            <iyz>2.07854896922776e-10</iyz>
+            <izz>6.75344764009293e-07</izz>
+          </inertia>
+        </inertial>
+        <visual name="ail_R4_visual">
+          <pose>-0.02526132 -0.00098545 0.0211845 0 0 0.13948668</pose>
+          <geometry>
+            <box>
+              <size>0.06050168 0.002 0.04141693</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.5 0 0.5 1</diffuse>
+            <ambient>0.5 0 0.5 1</ambient>
+          </material>
+        </visual>
+        <collision name="ail_R4_collision">
+          <pose>-0.02526132 -0.00098545 0.0211845 0 0 0.13948668</pose>
+          <geometry>
+            <box>
+              <size>0.06050168 0.002 0.04141693</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="right_aileron_4_joint" type="revolute">
+        <parent>w_R3</parent>
+        <child>ail_R4</child>
+        <pose relative_to="__model__">-0.06605072742252441 0.001274649159255235 0.001022821281219 0 0 0</pose>
+        <axis>
+          <xyz>0.0166203851261396 0.00045441192074517899 -0.99986176860007203</xyz>
+          <limit>
+            <lower>-0.17452999999999999</lower>
+            <upper>0.17452999999999999</upper>
+            <effort>5.0</effort>
+            <velocity>10.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.0001</damping>
+            <friction>0</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>right_aileron_4_joint</joint_name>
+        <initial_position>0.0</initial_position>
+        <topic>/right_aileron_4_joint/cmd_pos</topic>
+        <p_gain>10</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.0</d_gain>
+        <i_max>1</i_max>
+        <i_min>-1</i_min>
+        <cmd_max>5</cmd_max>
+        <cmd_min>-5</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    </model>
+    <model name="w_R4" canonical_link="w_R4">
+      <pose relative_to="base_link">-0.0039855301977258003 -0.52003314788763499 0.00042489744668206198 1.5707963267949003 0 0</pose>
+      <link name="w_R4">
+        <inertial>
+          <pose>-0.0319569430681626 0.00123312082059014 0.0623015861859161 0 0 0</pose>
+          <mass>0.2268135221445</mass>
+          <inertia>
+            <ixx>0.000323589282396771</ixx>
+            <ixy>1.34862850729789e-06</ixy>
+            <ixz>2.79954656046749e-05</ixz>
+            <iyy>0.000631875299036202</iyy>
+            <iyz>8.43687047454862e-07</iyz>
+            <izz>0.000319365382020241</izz>
+          </inertia>
+        </inertial>
+        <visual name="w_R4_visual">
+          <pose>-0.04439171 0.00026377 0.06499995 0 0 0.01628536</pose>
+          <geometry>
+            <box>
+              <size>0.15557441 0.004 0.1289999</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+          </material>
+        </visual>
+        <collision name="w_R4_collision">
+          <pose>-0.04439171 0.00026377 0.06499995 0 0 0.01628536</pose>
+          <geometry>
+            <box>
+              <size>0.15557441 0.004 0.1289999</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+        <a0>0.13</a0>
+        <cla>5.06</cla>
+        <cda>0.06417112299</cda>
+        <cma>-0.00095</cma>
+        <alpha_stall>0.279253</alpha_stall>
+        <cla_stall>-3.85</cla_stall>
+        <cda_stall>-0.9233984055</cda_stall>
+        <cma_stall>0</cma_stall>
+        <cp>-0.00509679005976914 0.00182060014079297 0.0637227277246717</cp>
+        <area>0.0203680880145802</area>
+        <air_density>1.2041</air_density>
+        <forward>1 0 0</forward>
+        <upward>0 1 -3.60822483003176e-15</upward>
+        <link_name>w_R4</link_name>
+      </plugin>
+    </model>
+  </model>
+</sdf>
