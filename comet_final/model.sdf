@@ -40,11 +40,43 @@
         </inertia>
       </inertial>
       <visual name="fuselage_visual">
-        <pose>0.025 0 0 0 1.5708 0</pose>
-        <geometry><cylinder><radius>0.045</radius><length>0.55</length></cylinder></geometry>
+        <pose degrees="true">0.033 0 0 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.312 0.048 0.0458</radii></ellipsoid></geometry>
         <material>
-          <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="lower_fuselage_finish">
+        <pose degrees="true">0.025 0 -0.014 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.273 0.0474 0.0328</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="canopy_sill">
+        <pose degrees="true">0.105 0 0.032 0 -1.5 0</pose>
+        <geometry><ellipsoid><radii>0.11 0.0375 0.029</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.019 0.0228 0.0266 1</ambient>
+          <diffuse>0.025 0.03 0.035 1</diffuse>
+          <specular>0.07661063 0.07691775 0.07722488 1</specular>
+          <pbr><metal><metalness>0.05</metalness><roughness>0.5</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="canopy_glazing">
+        <pose degrees="true">0.105 0 0.0375 0 -1.5 0</pose>
+        <geometry><ellipsoid><radii>0.101 0.0352 0.029</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.01368 0.04864 0.06992 1</ambient>
+          <diffuse>0.018 0.064 0.092 1</diffuse>
+          <specular>0.15604476 0.16183248 0.16535544 1</specular>
+          <pbr><metal><metalness>0.32</metalness><roughness>0.16</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="fuselage_collision">
@@ -52,11 +84,13 @@
         <geometry><cylinder><radius>0.045</radius><length>0.55</length></cylinder></geometry>
       </collision>
       <visual name="nose_visual">
-        <pose>0.30 0 0 0 0 0</pose>
-        <geometry><sphere><radius>0.045</radius></sphere></geometry>
+        <pose degrees="true">0.302 0 0 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.043 0.0234 0.0224</radii></ellipsoid></geometry>
         <material>
-          <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="nose_collision">
@@ -64,11 +98,13 @@
         <geometry><sphere><radius>0.045</radius></sphere></geometry>
       </collision>
       <visual name="tail_boom_visual">
-        <pose>-0.425 0 0 0 1.5708 0</pose>
-        <geometry><cylinder><radius>0.012</radius><length>0.35</length></cylinder></geometry>
+        <pose degrees="true">-0.38 0 0 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.22 0.013 0.014</radii></ellipsoid></geometry>
         <material>
-          <ambient>0.86 0.89 0.93 1</ambient>
-          <diffuse>0.86 0.89 0.93 1</diffuse>
+          <ambient>0.02584 0.03192 0.038 1</ambient>
+          <diffuse>0.034 0.042 0.05 1</diffuse>
+          <specular>0.11611262 0.11685206 0.1175915 1</specular>
+          <pbr><metal><metalness>0.18</metalness><roughness>0.38</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="tail_boom_collision">
@@ -76,11 +112,71 @@
         <geometry><cylinder><radius>0.012</radius><length>0.35</length></cylinder></geometry>
       </collision>
       <visual name="wing_root_visual">
-        <pose>-0.0335 0 0 0 0 0</pose>
-        <geometry><box><size>0.207 0.8 0.012</size></box></geometry>
+        <pose degrees="true">0 0 -0.006 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.012</height>
+            <point>0.07 0</point>
+            <point>-0.137 0</point>
+            <point>-0.137 -0.38869</point>
+            <point>-0.11944444 -0.39975</point>
+            <point>0.07 -0.39975</point>
+            <point>0.07 0</point>
+          </polyline></geometry>
         <material>
-          <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="wing_root_visual_navy_2">
+        <pose degrees="true">0 0 -0.006 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.012</height>
+            <point>-0.137 -0.38869</point>
+            <point>-0.137 -0.39975</point>
+            <point>-0.11944444 -0.39975</point>
+            <point>-0.137 -0.38869</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="wing_root_visual_pearl_3">
+        <pose degrees="true">0 0 -0.006 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.012</height>
+            <point>0.07 0.39975</point>
+            <point>-0.11944444 0.39975</point>
+            <point>-0.137 0.38869</point>
+            <point>-0.137 0</point>
+            <point>0.07 0</point>
+            <point>0.07 0.39975</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="wing_root_visual_navy_4">
+        <pose degrees="true">0 0 -0.006 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.012</height>
+            <point>-0.11944444 0.39975</point>
+            <point>-0.137 0.39975</point>
+            <point>-0.137 0.38869</point>
+            <point>-0.11944444 0.39975</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="wing_root_collision">
@@ -88,11 +184,147 @@
         <geometry><box><size>0.207 0.798 0.012</size></box></geometry>
       </collision>
       <visual name="hstab_visual">
-        <pose>-0.5 0 0 0 0 0</pose>
-        <geometry><box><size>0.09 0.5 0.006</size></box></geometry>
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.47007435 -0.21537175</point>
+            <point>-0.463 -0.18</point>
+            <point>-0.455 -0.108</point>
+            <point>-0.455 0</point>
+            <point>-0.54475 0</point>
+            <point>-0.54475 -0.186995</point>
+            <point>-0.47007435 -0.21537175</point>
+          </polyline></geometry>
         <material>
-          <ambient>0.86 0.89 0.93 1</ambient>
-          <diffuse>0.86 0.89 0.93 1</diffuse>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="hstab_visual_navy_2">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.47224009 -0.22554877</point>
+            <point>-0.472 -0.225</point>
+            <point>-0.47007435 -0.21537175</point>
+            <point>-0.54475 -0.186995</point>
+            <point>-0.54475 -0.197995</point>
+            <point>-0.47224009 -0.22554877</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="hstab_visual_pearl_3">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.47636656 -0.23498071</point>
+            <point>-0.47224009 -0.22554877</point>
+            <point>-0.54475 -0.197995</point>
+            <point>-0.54475 -0.208995</point>
+            <point>-0.47636656 -0.23498071</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="hstab_visual_orange_4">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.54475 -0.25</point>
+            <point>-0.488 -0.25</point>
+            <point>-0.479 -0.241</point>
+            <point>-0.47636656 -0.23498071</point>
+            <point>-0.54475 -0.208995</point>
+            <point>-0.54475 -0.25</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="hstab_visual_pearl_5">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.54475 0.186995</point>
+            <point>-0.54475 0</point>
+            <point>-0.455 0</point>
+            <point>-0.455 0.108</point>
+            <point>-0.463 0.18</point>
+            <point>-0.47007435 0.21537175</point>
+            <point>-0.54475 0.186995</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="hstab_visual_navy_6">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.54475 0.197995</point>
+            <point>-0.54475 0.186995</point>
+            <point>-0.47007435 0.21537175</point>
+            <point>-0.472 0.225</point>
+            <point>-0.47224009 0.22554877</point>
+            <point>-0.54475 0.197995</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="hstab_visual_pearl_7">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.54475 0.208995</point>
+            <point>-0.54475 0.197995</point>
+            <point>-0.47224009 0.22554877</point>
+            <point>-0.47636656 0.23498071</point>
+            <point>-0.54475 0.208995</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="hstab_visual_orange_8">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.54475 0.208995</point>
+            <point>-0.47636656 0.23498071</point>
+            <point>-0.479 0.241</point>
+            <point>-0.488 0.25</point>
+            <point>-0.54475 0.25</point>
+            <point>-0.54475 0.208995</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="hstab_collision">
@@ -100,11 +332,91 @@
         <geometry><box><size>0.09 0.5 0.006</size></box></geometry>
       </collision>
       <visual name="vfin_visual">
-        <pose>-0.5 0 0.116 0 0 0</pose>
-        <geometry><box><size>0.09 0.006 0.22</size></box></geometry>
+        <pose degrees="true">0 0.003 0 90 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.5447 0.122438</point>
+            <point>-0.5447 0.006</point>
+            <point>-0.45 0.006</point>
+            <point>-0.45 0.027</point>
+            <point>-0.48934637 0.14790067</point>
+            <point>-0.5447 0.122438</point>
+          </polyline></geometry>
         <material>
-          <ambient>0.12 0.29 0.48 1</ambient>
-          <diffuse>0.12 0.29 0.48 1</diffuse>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="vfin_visual_pearl_2">
+        <pose degrees="true">0 0.003 0 90 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.5447 0.139438</point>
+            <point>-0.5447 0.122438</point>
+            <point>-0.48934637 0.14790067</point>
+            <point>-0.49415852 0.16268708</point>
+            <point>-0.5447 0.139438</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="vfin_visual_navy_3">
+        <pose degrees="true">0 0.003 0 90 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.5447 0.147438</point>
+            <point>-0.5447 0.139438</point>
+            <point>-0.49415852 0.16268708</point>
+            <point>-0.49642306 0.16964539</point>
+            <point>-0.5447 0.147438</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="vfin_visual_pearl_4">
+        <pose degrees="true">0 0.003 0 90 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.5447 0.169438</point>
+            <point>-0.5447 0.147438</point>
+            <point>-0.49642306 0.16964539</point>
+            <point>-0.50265054 0.18878075</point>
+            <point>-0.5447 0.169438</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="vfin_visual_orange_5">
+        <pose degrees="true">0 0.003 0 90 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.5447 0.169438</point>
+            <point>-0.50265054 0.18878075</point>
+            <point>-0.505 0.196</point>
+            <point>-0.515 0.217</point>
+            <point>-0.525 0.225</point>
+            <point>-0.5447 0.225</point>
+            <point>-0.5447 0.169438</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="vfin_collision">
@@ -112,11 +424,23 @@
         <geometry><box><size>0.09 0.006 0.22</size></box></geometry>
       </collision>
       <visual name="nacelle_L_visual">
-        <pose>0.045 0.30 0.0025 0 1.5708 0</pose>
-        <geometry><cylinder><radius>0.018</radius><length>0.16</length></cylinder></geometry>
+        <pose degrees="true">0.041 0.3 0.0025 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.084 0.0202 0.021</radii></ellipsoid></geometry>
         <material>
-          <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="cowling_band_L">
+        <pose degrees="true">0.091 0.3 0.0025 0 90 0</pose>
+        <geometry><cylinder><radius>0.0175</radius><length>0.005</length></cylinder></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="nacelle_L_collision">
@@ -124,11 +448,23 @@
         <geometry><cylinder><radius>0.018</radius><length>0.16</length></cylinder></geometry>
       </collision>
       <visual name="nacelle_R_visual">
-        <pose>0.045 -0.30 0.0025 0 1.5708 0</pose>
-        <geometry><cylinder><radius>0.018</radius><length>0.16</length></cylinder></geometry>
+        <pose degrees="true">0.041 -0.3 0.0025 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.084 0.0202 0.021</radii></ellipsoid></geometry>
         <material>
-          <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="cowling_band_R">
+        <pose degrees="true">0.091 -0.3 0.0025 0 90 0</pose>
+        <geometry><cylinder><radius>0.0175</radius><length>0.005</length></cylinder></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="nacelle_R_collision">
@@ -138,23 +474,43 @@
       <!-- Fixed wire landing gear. The tires provide the runway contacts. -->
       <visual name="left_main_gear_strut">
         <pose>-0.055 0.093 -0.065 0 1.0437352304393 -1.4247840690836</pose>
-        <geometry><cylinder><radius>0.0038</radius><length>0.15904716281657</length></cylinder></geometry>
-        <material><ambient>0.50 0.53 0.56 1</ambient><diffuse>0.50 0.53 0.56 1</diffuse></material>
+        <geometry><cylinder><radius>0.0038</radius><length>0.15904716</length></cylinder></geometry>
+        <material>
+          <ambient>0.2584 0.2964 0.3192 1</ambient>
+          <diffuse>0.34 0.39 0.42 1</diffuse>
+          <specular>0.338143 0.3489655 0.355459 1</specular>
+          <pbr><metal><metalness>0.7</metalness><roughness>0.29</roughness></metal></pbr>
+        </material>
       </visual>
       <visual name="left_nose_gear_fork">
         <pose>0.2375 0.0095 -0.073 0 0.19365830044433 0.19739555984988</pose>
-        <geometry><cylinder><radius>0.0024</radius><length>0.079485847796951</length></cylinder></geometry>
-        <material><ambient>0.50 0.53 0.56 1</ambient><diffuse>0.50 0.53 0.56 1</diffuse></material>
+        <geometry><cylinder><radius>0.0024</radius><length>0.07948585</length></cylinder></geometry>
+        <material>
+          <ambient>0.2584 0.2964 0.3192 1</ambient>
+          <diffuse>0.34 0.39 0.42 1</diffuse>
+          <specular>0.338143 0.3489655 0.355459 1</specular>
+          <pbr><metal><metalness>0.7</metalness><roughness>0.29</roughness></metal></pbr>
+        </material>
       </visual>
       <visual name="right_main_gear_strut">
         <pose>-0.055 -0.093 -0.065 0 1.0437352304393 1.4247840690836</pose>
-        <geometry><cylinder><radius>0.0038</radius><length>0.15904716281657</length></cylinder></geometry>
-        <material><ambient>0.50 0.53 0.56 1</ambient><diffuse>0.50 0.53 0.56 1</diffuse></material>
+        <geometry><cylinder><radius>0.0038</radius><length>0.15904716</length></cylinder></geometry>
+        <material>
+          <ambient>0.2584 0.2964 0.3192 1</ambient>
+          <diffuse>0.34 0.39 0.42 1</diffuse>
+          <specular>0.338143 0.3489655 0.355459 1</specular>
+          <pbr><metal><metalness>0.7</metalness><roughness>0.29</roughness></metal></pbr>
+        </material>
       </visual>
       <visual name="right_nose_gear_fork">
         <pose>0.2375 -0.0095 -0.073 0 0.19365830044433 -0.19739555984988</pose>
-        <geometry><cylinder><radius>0.0024</radius><length>0.079485847796951</length></cylinder></geometry>
-        <material><ambient>0.50 0.53 0.56 1</ambient><diffuse>0.50 0.53 0.56 1</diffuse></material>
+        <geometry><cylinder><radius>0.0024</radius><length>0.07948585</length></cylinder></geometry>
+        <material>
+          <ambient>0.2584 0.2964 0.3192 1</ambient>
+          <diffuse>0.34 0.39 0.42 1</diffuse>
+          <specular>0.338143 0.3489655 0.355459 1</specular>
+          <pbr><metal><metalness>0.7</metalness><roughness>0.29</roughness></metal></pbr>
+        </material>
       </visual>
       <sensor name="imu_sensor" type="imu">
         <pose degrees="true">0 0 0 180 0 0</pose>
@@ -183,13 +539,83 @@
       </inertial>
       <visual name="tire_visual">
         <pose degrees="true">0 0 0 -90 0 0</pose>
-        <geometry><cylinder><radius>0.028</radius><length>0.014</length></cylinder></geometry>
-        <material><ambient>0.055 0.055 0.055 1</ambient><diffuse>0.055 0.055 0.055 1</diffuse></material>
+        <geometry><cylinder><radius>0.028</radius><length>0.00588</length></cylinder></geometry>
+        <material>
+          <ambient>0.01596 0.019 0.02204 1</ambient>
+          <diffuse>0.021 0.025 0.029 1</diffuse>
+          <specular>0.0615395 0.0617375 0.0619355 1</specular>
+          <pbr><metal><metalness>0</metalness><roughness>0.83</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="tire_shoulder_right">
+        <pose degrees="true">0 -0.00294 0 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.028 0.00406 0.028</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.01596 0.019 0.02204 1</ambient>
+          <diffuse>0.021 0.025 0.029 1</diffuse>
+          <specular>0.0615395 0.0617375 0.0619355 1</specular>
+          <pbr><metal><metalness>0</metalness><roughness>0.83</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="tire_shoulder_left">
+        <pose degrees="true">0 0.00294 0 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.028 0.00406 0.028</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.01596 0.019 0.02204 1</ambient>
+          <diffuse>0.021 0.025 0.029 1</diffuse>
+          <specular>0.0615395 0.0617375 0.0619355 1</specular>
+          <pbr><metal><metalness>0</metalness><roughness>0.83</roughness></metal></pbr>
+        </material>
       </visual>
       <visual name="hub_visual">
         <pose degrees="true">0 0 0 -90 0 0</pose>
         <geometry><cylinder><radius>0.01204</radius><length>0.0158</length></cylinder></geometry>
-        <material><ambient>0.58 0.60 0.62 1</ambient><diffuse>0.58 0.60 0.62 1</diffuse></material>
+        <material>
+          <ambient>0.4104 0.4484 0.4788 1</ambient>
+          <diffuse>0.54 0.59 0.63 1</diffuse>
+          <specular>0.3604185 0.37064475 0.37882575 1</specular>
+          <pbr><metal><metalness>0.65</metalness><roughness>0.3</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="axle_button">
+        <pose degrees="true">0 0 0 -90 0 0</pose>
+        <geometry><cylinder><radius>0.00301</radius><length>0.0173</length></cylinder></geometry>
+        <material>
+          <ambient>0.05624 0.07296 0.0836 1</ambient>
+          <diffuse>0.074 0.096 0.11 1</diffuse>
+          <specular>0.24346942 0.24760168 0.2502313 1</specular>
+          <pbr><metal><metalness>0.58</metalness><roughness>0.34</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rim_recess_1">
+        <pose degrees="true">0.007224 0 0 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0020468</radius><length>0.01615</length></cylinder></geometry>
+        <material>
+          <ambient>0.019 0.0228 0.0266 1</ambient>
+          <diffuse>0.025 0.03 0.035 1</diffuse>
+          <specular>0.07661063 0.07691775 0.07722488 1</specular>
+          <pbr><metal><metalness>0.05</metalness><roughness>0.5</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rim_recess_2">
+        <pose degrees="true">-0.003612 0 0.00625617 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0020468</radius><length>0.01615</length></cylinder></geometry>
+        <material>
+          <ambient>0.019 0.0228 0.0266 1</ambient>
+          <diffuse>0.025 0.03 0.035 1</diffuse>
+          <specular>0.07661063 0.07691775 0.07722488 1</specular>
+          <pbr><metal><metalness>0.05</metalness><roughness>0.5</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rim_recess_3">
+        <pose degrees="true">-0.003612 0 -0.00625617 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0020468</radius><length>0.01615</length></cylinder></geometry>
+        <material>
+          <ambient>0.019 0.0228 0.0266 1</ambient>
+          <diffuse>0.025 0.03 0.035 1</diffuse>
+          <specular>0.07661063 0.07691775 0.07722488 1</specular>
+          <pbr><metal><metalness>0.05</metalness><roughness>0.5</roughness></metal></pbr>
+        </material>
       </visual>
       <collision name="tire_collision">
         <pose degrees="true">0 0 0 -90 0 0</pose>
@@ -227,13 +653,83 @@
       </inertial>
       <visual name="tire_visual">
         <pose degrees="true">0 0 0 -90 0 0</pose>
-        <geometry><cylinder><radius>0.035</radius><length>0.018</length></cylinder></geometry>
-        <material><ambient>0.055 0.055 0.055 1</ambient><diffuse>0.055 0.055 0.055 1</diffuse></material>
+        <geometry><cylinder><radius>0.035</radius><length>0.00756</length></cylinder></geometry>
+        <material>
+          <ambient>0.01596 0.019 0.02204 1</ambient>
+          <diffuse>0.021 0.025 0.029 1</diffuse>
+          <specular>0.0615395 0.0617375 0.0619355 1</specular>
+          <pbr><metal><metalness>0</metalness><roughness>0.83</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="tire_shoulder_right">
+        <pose degrees="true">0 -0.00378 0 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.035 0.00522 0.035</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.01596 0.019 0.02204 1</ambient>
+          <diffuse>0.021 0.025 0.029 1</diffuse>
+          <specular>0.0615395 0.0617375 0.0619355 1</specular>
+          <pbr><metal><metalness>0</metalness><roughness>0.83</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="tire_shoulder_left">
+        <pose degrees="true">0 0.00378 0 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.035 0.00522 0.035</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.01596 0.019 0.02204 1</ambient>
+          <diffuse>0.021 0.025 0.029 1</diffuse>
+          <specular>0.0615395 0.0617375 0.0619355 1</specular>
+          <pbr><metal><metalness>0</metalness><roughness>0.83</roughness></metal></pbr>
+        </material>
       </visual>
       <visual name="hub_visual">
         <pose degrees="true">0 0 0 -90 0 0</pose>
         <geometry><cylinder><radius>0.01505</radius><length>0.0198</length></cylinder></geometry>
-        <material><ambient>0.58 0.60 0.62 1</ambient><diffuse>0.58 0.60 0.62 1</diffuse></material>
+        <material>
+          <ambient>0.4104 0.4484 0.4788 1</ambient>
+          <diffuse>0.54 0.59 0.63 1</diffuse>
+          <specular>0.3604185 0.37064475 0.37882575 1</specular>
+          <pbr><metal><metalness>0.65</metalness><roughness>0.3</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="axle_button">
+        <pose degrees="true">0 0 0 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0037625</radius><length>0.0213</length></cylinder></geometry>
+        <material>
+          <ambient>0.05624 0.07296 0.0836 1</ambient>
+          <diffuse>0.074 0.096 0.11 1</diffuse>
+          <specular>0.24346942 0.24760168 0.2502313 1</specular>
+          <pbr><metal><metalness>0.58</metalness><roughness>0.34</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rim_recess_1">
+        <pose degrees="true">0.00903 0 0 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0025585</radius><length>0.02015</length></cylinder></geometry>
+        <material>
+          <ambient>0.019 0.0228 0.0266 1</ambient>
+          <diffuse>0.025 0.03 0.035 1</diffuse>
+          <specular>0.07661063 0.07691775 0.07722488 1</specular>
+          <pbr><metal><metalness>0.05</metalness><roughness>0.5</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rim_recess_2">
+        <pose degrees="true">-0.004515 0 0.00782021 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0025585</radius><length>0.02015</length></cylinder></geometry>
+        <material>
+          <ambient>0.019 0.0228 0.0266 1</ambient>
+          <diffuse>0.025 0.03 0.035 1</diffuse>
+          <specular>0.07661063 0.07691775 0.07722488 1</specular>
+          <pbr><metal><metalness>0.05</metalness><roughness>0.5</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rim_recess_3">
+        <pose degrees="true">-0.004515 0 -0.00782021 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0025585</radius><length>0.02015</length></cylinder></geometry>
+        <material>
+          <ambient>0.019 0.0228 0.0266 1</ambient>
+          <diffuse>0.025 0.03 0.035 1</diffuse>
+          <specular>0.07661063 0.07691775 0.07722488 1</specular>
+          <pbr><metal><metalness>0.05</metalness><roughness>0.5</roughness></metal></pbr>
+        </material>
       </visual>
       <collision name="tire_collision">
         <pose degrees="true">0 0 0 -90 0 0</pose>
@@ -271,13 +767,83 @@
       </inertial>
       <visual name="tire_visual">
         <pose degrees="true">0 0 0 -90 0 0</pose>
-        <geometry><cylinder><radius>0.035</radius><length>0.018</length></cylinder></geometry>
-        <material><ambient>0.055 0.055 0.055 1</ambient><diffuse>0.055 0.055 0.055 1</diffuse></material>
+        <geometry><cylinder><radius>0.035</radius><length>0.00756</length></cylinder></geometry>
+        <material>
+          <ambient>0.01596 0.019 0.02204 1</ambient>
+          <diffuse>0.021 0.025 0.029 1</diffuse>
+          <specular>0.0615395 0.0617375 0.0619355 1</specular>
+          <pbr><metal><metalness>0</metalness><roughness>0.83</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="tire_shoulder_right">
+        <pose degrees="true">0 -0.00378 0 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.035 0.00522 0.035</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.01596 0.019 0.02204 1</ambient>
+          <diffuse>0.021 0.025 0.029 1</diffuse>
+          <specular>0.0615395 0.0617375 0.0619355 1</specular>
+          <pbr><metal><metalness>0</metalness><roughness>0.83</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="tire_shoulder_left">
+        <pose degrees="true">0 0.00378 0 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.035 0.00522 0.035</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.01596 0.019 0.02204 1</ambient>
+          <diffuse>0.021 0.025 0.029 1</diffuse>
+          <specular>0.0615395 0.0617375 0.0619355 1</specular>
+          <pbr><metal><metalness>0</metalness><roughness>0.83</roughness></metal></pbr>
+        </material>
       </visual>
       <visual name="hub_visual">
         <pose degrees="true">0 0 0 -90 0 0</pose>
         <geometry><cylinder><radius>0.01505</radius><length>0.0198</length></cylinder></geometry>
-        <material><ambient>0.58 0.60 0.62 1</ambient><diffuse>0.58 0.60 0.62 1</diffuse></material>
+        <material>
+          <ambient>0.4104 0.4484 0.4788 1</ambient>
+          <diffuse>0.54 0.59 0.63 1</diffuse>
+          <specular>0.3604185 0.37064475 0.37882575 1</specular>
+          <pbr><metal><metalness>0.65</metalness><roughness>0.3</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="axle_button">
+        <pose degrees="true">0 0 0 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0037625</radius><length>0.0213</length></cylinder></geometry>
+        <material>
+          <ambient>0.05624 0.07296 0.0836 1</ambient>
+          <diffuse>0.074 0.096 0.11 1</diffuse>
+          <specular>0.24346942 0.24760168 0.2502313 1</specular>
+          <pbr><metal><metalness>0.58</metalness><roughness>0.34</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rim_recess_1">
+        <pose degrees="true">0.00903 0 0 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0025585</radius><length>0.02015</length></cylinder></geometry>
+        <material>
+          <ambient>0.019 0.0228 0.0266 1</ambient>
+          <diffuse>0.025 0.03 0.035 1</diffuse>
+          <specular>0.07661063 0.07691775 0.07722488 1</specular>
+          <pbr><metal><metalness>0.05</metalness><roughness>0.5</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rim_recess_2">
+        <pose degrees="true">-0.004515 0 0.00782021 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0025585</radius><length>0.02015</length></cylinder></geometry>
+        <material>
+          <ambient>0.019 0.0228 0.0266 1</ambient>
+          <diffuse>0.025 0.03 0.035 1</diffuse>
+          <specular>0.07661063 0.07691775 0.07722488 1</specular>
+          <pbr><metal><metalness>0.05</metalness><roughness>0.5</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rim_recess_3">
+        <pose degrees="true">-0.004515 0 -0.00782021 -90 0 0</pose>
+        <geometry><cylinder><radius>0.0025585</radius><length>0.02015</length></cylinder></geometry>
+        <material>
+          <ambient>0.019 0.0228 0.0266 1</ambient>
+          <diffuse>0.025 0.03 0.035 1</diffuse>
+          <specular>0.07661063 0.07691775 0.07722488 1</specular>
+          <pbr><metal><metalness>0.05</metalness><roughness>0.5</roughness></metal></pbr>
+        </material>
       </visual>
       <collision name="tire_collision">
         <pose degrees="true">0 0 0 -90 0 0</pose>
@@ -336,11 +902,74 @@
         </inertia>
       </inertial>
       <visual name="left_elevator_link_visual">
-        <pose>-0.025 0 0 0 0 0</pose>
-        <geometry><box><size>0.05 0.188 0.006</size></box></geometry>
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.05 0.0119</point>
+            <point>-0.05 -0.09375</point>
+            <point>-0.00055 -0.09375</point>
+            <point>-0.00055 0.030691</point>
+            <point>-0.05 0.0119</point>
+          </polyline></geometry>
         <material>
-          <ambient>0.76 0.19 0.07 1</ambient>
-          <diffuse>0.76 0.19 0.07 1</diffuse>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="left_elevator_link_visual_navy_2">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.05 0.0119</point>
+            <point>-0.00055 0.030691</point>
+            <point>-0.00055 0.041691</point>
+            <point>-0.04956193 0.02306647</point>
+            <point>-0.05 0.02</point>
+            <point>-0.05 0.0119</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="left_elevator_link_visual_pearl_3">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.00055 0.041691</point>
+            <point>-0.00055 0.052691</point>
+            <point>-0.0479003 0.03469789</point>
+            <point>-0.04956193 0.02306647</point>
+            <point>-0.00055 0.041691</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="left_elevator_link_visual_orange_4">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.00055 0.052691</point>
+            <point>-0.00055 0.094</point>
+            <point>-0.021 0.094</point>
+            <point>-0.034 0.089</point>
+            <point>-0.042 0.076</point>
+            <point>-0.0479003 0.03469789</point>
+            <point>-0.00055 0.052691</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="left_elevator_link_collision">
@@ -383,11 +1012,74 @@
         </inertia>
       </inertial>
       <visual name="right_elevator_link_visual">
-        <pose>-0.025 0 0 0 0 0</pose>
-        <geometry><box><size>0.05 0.188 0.006</size></box></geometry>
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.00055 -0.030691</point>
+            <point>-0.00055 0.09375</point>
+            <point>-0.05 0.09375</point>
+            <point>-0.05 -0.0119</point>
+            <point>-0.00055 -0.030691</point>
+          </polyline></geometry>
         <material>
-          <ambient>0.76 0.19 0.07 1</ambient>
-          <diffuse>0.76 0.19 0.07 1</diffuse>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="right_elevator_link_visual_navy_2">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.05 -0.02</point>
+            <point>-0.04956193 -0.02306647</point>
+            <point>-0.00055 -0.041691</point>
+            <point>-0.00055 -0.030691</point>
+            <point>-0.05 -0.0119</point>
+            <point>-0.05 -0.02</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="right_elevator_link_visual_pearl_3">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.04956193 -0.02306647</point>
+            <point>-0.0479003 -0.03469789</point>
+            <point>-0.00055 -0.052691</point>
+            <point>-0.00055 -0.041691</point>
+            <point>-0.04956193 -0.02306647</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="right_elevator_link_visual_orange_4">
+        <pose degrees="true">0 0 -0.003 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.0479003 -0.03469789</point>
+            <point>-0.042 -0.076</point>
+            <point>-0.034 -0.089</point>
+            <point>-0.021 -0.094</point>
+            <point>-0.00055 -0.094</point>
+            <point>-0.00055 -0.052691</point>
+            <point>-0.0479003 -0.03469789</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="right_elevator_link_collision">
@@ -430,11 +1122,92 @@
         </inertia>
       </inertial>
       <visual name="rudder_link_visual">
-        <pose>-0.025 0 0 0 0 0</pose>
-        <geometry><box><size>0.05 0.006 0.206</size></box></geometry>
+        <pose degrees="true">0 0.003 0 90 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.0007 -0.001022</point>
+            <point>-0.049 -0.02324</point>
+            <point>-0.049 -0.09</point>
+            <point>-0.038 -0.102</point>
+            <point>-0.0007 -0.103</point>
+            <point>-0.0007 -0.001022</point>
+          </polyline></geometry>
         <material>
-          <ambient>0.76 0.19 0.07 1</ambient>
-          <diffuse>0.76 0.19 0.07 1</diffuse>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rudder_link_visual_pearl_2">
+        <pose degrees="true">0 0.003 0 90 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.0007 -0.001022</point>
+            <point>-0.0007 0.015978</point>
+            <point>-0.049 -0.00624</point>
+            <point>-0.049 -0.02324</point>
+            <point>-0.0007 -0.001022</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rudder_link_visual_navy_3">
+        <pose degrees="true">0 0.003 0 90 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.0007 0.015978</point>
+            <point>-0.0007 0.023978</point>
+            <point>-0.049 0.00176</point>
+            <point>-0.049 -0.00624</point>
+            <point>-0.0007 0.015978</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rudder_link_visual_pearl_4">
+        <pose degrees="true">0 0.003 0 90 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.0007 0.023978</point>
+            <point>-0.0007 0.045978</point>
+            <point>-0.049 0.02376</point>
+            <point>-0.049 0.00176</point>
+            <point>-0.0007 0.023978</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="rudder_link_visual_orange_5">
+        <pose degrees="true">0 0.003 0 90 0 0</pose>
+        <geometry><polyline>
+            <height>0.006</height>
+            <point>-0.0007 0.045978</point>
+            <point>-0.0007 0.102</point>
+            <point>-0.025 0.102</point>
+            <point>-0.033 0.096</point>
+            <point>-0.044 0.072</point>
+            <point>-0.049 0.045</point>
+            <point>-0.049 0.02376</point>
+            <point>-0.0007 0.045978</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
         </material>
       </visual>
       <collision name="rudder_link_collision">
@@ -458,27 +1231,191 @@
       </inertial>
       <!-- link +z points aft (-x body); prop plane is the link origin -->
       <visual name="motor_can_visual">
-        <pose>0 0 0.0225 0 0 0</pose>
-        <geometry><cylinder><radius>0.018</radius><length>0.045</length></cylinder></geometry>
+        <pose degrees="true">0 0 0.0225 0 0 0</pose>
+        <geometry><cylinder><radius>0.0179</radius><length>0.045</length></cylinder></geometry>
         <material>
-          <diffuse>0.2 0.2 0.2 1</diffuse>
-          <ambient>0.2 0.2 0.2 1</ambient>
+          <ambient>0.05624 0.07296 0.0836 1</ambient>
+          <diffuse>0.074 0.096 0.11 1</diffuse>
+          <specular>0.24346942 0.24760168 0.2502313 1</specular>
+          <pbr><metal><metalness>0.58</metalness><roughness>0.34</roughness></metal></pbr>
         </material>
       </visual>
       <visual name="spinner_visual">
-        <pose>0 0 -0.012 0 0 0</pose>
-        <geometry><cylinder><radius>0.012</radius><length>0.024</length></cylinder></geometry>
+        <pose degrees="true">0 0 -0.01 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.0125 0.0125 0.014</radii></ellipsoid></geometry>
         <material>
-          <diffuse>0.1 0.1 0.1 1</diffuse>
-          <ambient>0.1 0.1 0.1 1</ambient>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="spinner_backplate">
+        <pose degrees="true">0 0 -0.0047 0 0 0</pose>
+        <geometry><cylinder><radius>0.0127</radius><length>0.0026</length></cylinder></geometry>
+        <material>
+          <ambient>0.4104 0.4484 0.4788 1</ambient>
+          <diffuse>0.54 0.59 0.63 1</diffuse>
+          <specular>0.3604185 0.37064475 0.37882575 1</specular>
+          <pbr><metal><metalness>0.65</metalness><roughness>0.3</roughness></metal></pbr>
         </material>
       </visual>
       <visual name="propeller_visual">
-        <pose>0 0 -0.003 0 0 0</pose>
-        <geometry><box><size>0.20 0.016 0.003</size></box></geometry>
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>-0.005 0.0038</point>
+            <point>-0.017 0.0055</point>
+            <point>-0.036 0.0103</point>
+            <point>-0.052 0.0114</point>
+            <point>-0.07 0.0095</point>
+            <point>-0.085 0.0059</point>
+            <point>-0.087 0.00503333</point>
+            <point>-0.087 -0.006015</point>
+            <point>-0.074 -0.0066</point>
+            <point>-0.049 -0.0061</point>
+            <point>-0.03 -0.0051</point>
+            <point>-0.012 -0.0037</point>
+            <point>-0.005 -0.0037</point>
+            <point>-0.005 0.0038</point>
+          </polyline></geometry>
         <material>
-          <diffuse>0.05 0.05 0.05 1</diffuse>
-          <ambient>0.05 0.05 0.05 1</ambient>
+          <ambient>0.02584 0.03192 0.038 1</ambient>
+          <diffuse>0.034 0.042 0.05 1</diffuse>
+          <specular>0.11611262 0.11685206 0.1175915 1</specular>
+          <pbr><metal><metalness>0.18</metalness><roughness>0.38</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_orange_2">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>-0.087 0.00503333</point>
+            <point>-0.091 0.0033</point>
+            <point>-0.091 -0.005835</point>
+            <point>-0.087 -0.006015</point>
+            <point>-0.087 0.00503333</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_pearl_3">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>-0.091 0.0033</point>
+            <point>-0.096 0.00113333</point>
+            <point>-0.096 -0.00500909</point>
+            <point>-0.094 -0.0057</point>
+            <point>-0.091 -0.005835</point>
+            <point>-0.091 0.0033</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_carbon_4">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>-0.096 0.00113333</point>
+            <point>-0.097 0.0007</point>
+            <point>-0.0998 -0.0015</point>
+            <point>-0.0995 -0.0038</point>
+            <point>-0.096 -0.00500909</point>
+            <point>-0.096 0.00113333</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.02584 0.03192 0.038 1</ambient>
+          <diffuse>0.034 0.042 0.05 1</diffuse>
+          <specular>0.11611262 0.11685206 0.1175915 1</specular>
+          <pbr><metal><metalness>0.18</metalness><roughness>0.38</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_carbon_5">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>0.005 -0.0038</point>
+            <point>0.017 -0.0055</point>
+            <point>0.036 -0.0103</point>
+            <point>0.052 -0.0114</point>
+            <point>0.07 -0.0095</point>
+            <point>0.085 -0.0059</point>
+            <point>0.087 -0.00503333</point>
+            <point>0.087 0.006015</point>
+            <point>0.074 0.0066</point>
+            <point>0.049 0.0061</point>
+            <point>0.03 0.0051</point>
+            <point>0.012 0.0037</point>
+            <point>0.005 0.0037</point>
+            <point>0.005 -0.0038</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.02584 0.03192 0.038 1</ambient>
+          <diffuse>0.034 0.042 0.05 1</diffuse>
+          <specular>0.11611262 0.11685206 0.1175915 1</specular>
+          <pbr><metal><metalness>0.18</metalness><roughness>0.38</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_orange_6">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>0.087 -0.00503333</point>
+            <point>0.091 -0.0033</point>
+            <point>0.091 0.005835</point>
+            <point>0.087 0.006015</point>
+            <point>0.087 -0.00503333</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_pearl_7">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>0.091 -0.0033</point>
+            <point>0.096 -0.00113333</point>
+            <point>0.096 0.00500909</point>
+            <point>0.094 0.0057</point>
+            <point>0.091 0.005835</point>
+            <point>0.091 -0.0033</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_carbon_8">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>0.096 -0.00113333</point>
+            <point>0.097 -0.0007</point>
+            <point>0.0998 0.0015</point>
+            <point>0.0995 0.0038</point>
+            <point>0.096 0.00500909</point>
+            <point>0.096 -0.00113333</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.02584 0.03192 0.038 1</ambient>
+          <diffuse>0.034 0.042 0.05 1</diffuse>
+          <specular>0.11611262 0.11685206 0.1175915 1</specular>
+          <pbr><metal><metalness>0.18</metalness><roughness>0.38</roughness></metal></pbr>
         </material>
       </visual>
     </link>
@@ -512,27 +1449,191 @@
       </inertial>
       <!-- link +z points aft (-x body); prop plane is the link origin -->
       <visual name="motor_can_visual">
-        <pose>0 0 0.0225 0 0 0</pose>
-        <geometry><cylinder><radius>0.018</radius><length>0.045</length></cylinder></geometry>
+        <pose degrees="true">0 0 0.0225 0 0 0</pose>
+        <geometry><cylinder><radius>0.0179</radius><length>0.045</length></cylinder></geometry>
         <material>
-          <diffuse>0.2 0.2 0.2 1</diffuse>
-          <ambient>0.2 0.2 0.2 1</ambient>
+          <ambient>0.05624 0.07296 0.0836 1</ambient>
+          <diffuse>0.074 0.096 0.11 1</diffuse>
+          <specular>0.24346942 0.24760168 0.2502313 1</specular>
+          <pbr><metal><metalness>0.58</metalness><roughness>0.34</roughness></metal></pbr>
         </material>
       </visual>
       <visual name="spinner_visual">
-        <pose>0 0 -0.012 0 0 0</pose>
-        <geometry><cylinder><radius>0.012</radius><length>0.024</length></cylinder></geometry>
+        <pose degrees="true">0 0 -0.01 0 0 0</pose>
+        <geometry><ellipsoid><radii>0.0125 0.0125 0.014</radii></ellipsoid></geometry>
         <material>
-          <diffuse>0.1 0.1 0.1 1</diffuse>
-          <ambient>0.1 0.1 0.1 1</ambient>
+          <ambient>0.00912 0.03268 0.0722 1</ambient>
+          <diffuse>0.012 0.043 0.095 1</diffuse>
+          <specular>0.09641744 0.09883916 0.1029014 1</specular>
+          <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="spinner_backplate">
+        <pose degrees="true">0 0 -0.0047 0 0 0</pose>
+        <geometry><cylinder><radius>0.0127</radius><length>0.0026</length></cylinder></geometry>
+        <material>
+          <ambient>0.4104 0.4484 0.4788 1</ambient>
+          <diffuse>0.54 0.59 0.63 1</diffuse>
+          <specular>0.3604185 0.37064475 0.37882575 1</specular>
+          <pbr><metal><metalness>0.65</metalness><roughness>0.3</roughness></metal></pbr>
         </material>
       </visual>
       <visual name="propeller_visual">
-        <pose>0 0 -0.003 0 0 0</pose>
-        <geometry><box><size>0.20 0.016 0.003</size></box></geometry>
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>-0.005 0.0037</point>
+            <point>-0.012 0.0037</point>
+            <point>-0.03 0.0051</point>
+            <point>-0.049 0.0061</point>
+            <point>-0.074 0.0066</point>
+            <point>-0.087 0.006015</point>
+            <point>-0.087 -0.00503333</point>
+            <point>-0.085 -0.0059</point>
+            <point>-0.07 -0.0095</point>
+            <point>-0.052 -0.0114</point>
+            <point>-0.036 -0.0103</point>
+            <point>-0.017 -0.0055</point>
+            <point>-0.005 -0.0038</point>
+            <point>-0.005 0.0037</point>
+          </polyline></geometry>
         <material>
-          <diffuse>0.05 0.05 0.05 1</diffuse>
-          <ambient>0.05 0.05 0.05 1</ambient>
+          <ambient>0.02584 0.03192 0.038 1</ambient>
+          <diffuse>0.034 0.042 0.05 1</diffuse>
+          <specular>0.11611262 0.11685206 0.1175915 1</specular>
+          <pbr><metal><metalness>0.18</metalness><roughness>0.38</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_orange_2">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>-0.087 0.006015</point>
+            <point>-0.091 0.005835</point>
+            <point>-0.091 -0.0033</point>
+            <point>-0.087 -0.00503333</point>
+            <point>-0.087 0.006015</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_pearl_3">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>-0.091 0.005835</point>
+            <point>-0.094 0.0057</point>
+            <point>-0.096 0.00500909</point>
+            <point>-0.096 -0.00113333</point>
+            <point>-0.091 -0.0033</point>
+            <point>-0.091 0.005835</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_carbon_4">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>-0.096 0.00500909</point>
+            <point>-0.0995 0.0038</point>
+            <point>-0.0998 0.0015</point>
+            <point>-0.097 -0.0007</point>
+            <point>-0.096 -0.00113333</point>
+            <point>-0.096 0.00500909</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.02584 0.03192 0.038 1</ambient>
+          <diffuse>0.034 0.042 0.05 1</diffuse>
+          <specular>0.11611262 0.11685206 0.1175915 1</specular>
+          <pbr><metal><metalness>0.18</metalness><roughness>0.38</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_carbon_5">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>0.005 -0.0037</point>
+            <point>0.012 -0.0037</point>
+            <point>0.03 -0.0051</point>
+            <point>0.049 -0.0061</point>
+            <point>0.074 -0.0066</point>
+            <point>0.087 -0.006015</point>
+            <point>0.087 0.00503333</point>
+            <point>0.085 0.0059</point>
+            <point>0.07 0.0095</point>
+            <point>0.052 0.0114</point>
+            <point>0.036 0.0103</point>
+            <point>0.017 0.0055</point>
+            <point>0.005 0.0038</point>
+            <point>0.005 -0.0037</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.02584 0.03192 0.038 1</ambient>
+          <diffuse>0.034 0.042 0.05 1</diffuse>
+          <specular>0.11611262 0.11685206 0.1175915 1</specular>
+          <pbr><metal><metalness>0.18</metalness><roughness>0.38</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_orange_6">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>0.087 -0.006015</point>
+            <point>0.091 -0.005835</point>
+            <point>0.091 0.0033</point>
+            <point>0.087 0.00503333</point>
+            <point>0.087 -0.006015</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.7448 0.0912 0.01216 1</ambient>
+          <diffuse>0.98 0.12 0.016 1</diffuse>
+          <specular>0.1300192 0.0792448 0.07310464 1</specular>
+          <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_pearl_7">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>0.091 -0.005835</point>
+            <point>0.094 -0.0057</point>
+            <point>0.096 -0.00500909</point>
+            <point>0.096 0.00113333</point>
+            <point>0.091 0.0033</point>
+            <point>0.091 -0.005835</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.6688 0.6764 0.6536 1</ambient>
+          <diffuse>0.88 0.89 0.86 1</diffuse>
+          <specular>0.1441704 0.1448562 0.1427988 1</specular>
+          <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+        </material>
+      </visual>
+      <visual name="propeller_visual_carbon_8">
+        <pose degrees="true">0 0 -0.0045 0 0 0</pose>
+        <geometry><polyline>
+            <height>0.003</height>
+            <point>0.096 -0.00500909</point>
+            <point>0.0995 -0.0038</point>
+            <point>0.0998 -0.0015</point>
+            <point>0.097 0.0007</point>
+            <point>0.096 0.00113333</point>
+            <point>0.096 -0.00500909</point>
+          </polyline></geometry>
+        <material>
+          <ambient>0.02584 0.03192 0.038 1</ambient>
+          <diffuse>0.034 0.042 0.05 1</diffuse>
+          <specular>0.11611262 0.11685206 0.1175915 1</specular>
+          <pbr><metal><metalness>0.18</metalness><roughness>0.38</roughness></metal></pbr>
         </material>
       </visual>
     </link>
@@ -900,11 +2001,37 @@
           </inertia>
         </inertial>
         <visual name="wing_L_25_panel0_visual">
-          <pose>-0.031 -0.03 0 0 0 0</pose>
-          <geometry><box><size>0.207 0.02 0.012</size></box></geometry>
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 -0.02025</point>
+              <point>-0.08519841 -0.02025</point>
+              <point>-0.11615079 -0.03975</point>
+              <point>0.0725 -0.03975</point>
+              <point>0.0725 -0.02025</point>
+            </polyline></geometry>
           <material>
-            <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_25_panel0_visual_navy_2">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.08519841 -0.02025</point>
+              <point>-0.1345 -0.02025</point>
+              <point>-0.1345 -0.03975</point>
+              <point>-0.11615079 -0.03975</point>
+              <point>-0.08519841 -0.02025</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
           </material>
         </visual>
         <collision name="wing_L_25_panel0_collision">
@@ -912,11 +2039,37 @@
           <geometry><box><size>0.207 0.018 0.012</size></box></geometry>
         </collision>
         <visual name="wing_L_25_panel1_visual">
-          <pose>0 0.01 0 0 0 0</pose>
-          <geometry><box><size>0.145 0.06 0.012</size></box></geometry>
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 0.03975</point>
+              <point>0.01003968 0.03975</point>
+              <point>-0.07225 -0.0120925</point>
+              <point>-0.07225 -0.01975</point>
+              <point>0.0725 -0.01975</point>
+              <point>0.0725 0.03975</point>
+            </polyline></geometry>
           <material>
-            <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_25_panel1_visual_navy_2">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.01003968 0.03975</point>
+              <point>-0.07225 0.03975</point>
+              <point>-0.07225 -0.0120925</point>
+              <point>0.01003968 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
           </material>
         </visual>
         <collision name="wing_L_25_panel1_collision">
@@ -959,11 +2112,88 @@
           </inertia>
         </inertial>
         <visual name="ail_L_25_visual">
-          <pose>-0.031 0 0 0 0 0</pose>
-          <geometry><box><size>0.062 0.06 0.008</size></box></geometry>
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.00055 -0.0225965</point>
+              <point>-0.01190476 -0.02975</point>
+              <point>-0.00055 -0.02975</point>
+              <point>-0.00055 -0.0225965</point>
+            </polyline></geometry>
           <material>
-            <ambient>0.76 0.19 0.07 1</ambient>
-            <diffuse>0.76 0.19 0.07 1</diffuse>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_L_25_visual_navy_2">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.00055 -0.0225965</point>
+              <point>-0.00055 0.0294035</point>
+              <point>-0.062 -0.00931</point>
+              <point>-0.062 -0.02975</point>
+              <point>-0.01190476 -0.02975</point>
+              <point>-0.00055 -0.0225965</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_L_25_visual_pearl_3">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.00055 0.0294035</point>
+              <point>-0.00055 0.02975</point>
+              <point>-0.01587302 0.02975</point>
+              <point>-0.062 0.00069</point>
+              <point>-0.062 -0.00931</point>
+              <point>-0.00055 0.0294035</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_L_25_visual_orange_4">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.01587302 0.02975</point>
+              <point>-0.03968254 0.02975</point>
+              <point>-0.062 0.01569</point>
+              <point>-0.062 0.00069</point>
+              <point>-0.01587302 0.02975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.7448 0.0912 0.01216 1</ambient>
+            <diffuse>0.98 0.12 0.016 1</diffuse>
+            <specular>0.1300192 0.0792448 0.07310464 1</specular>
+            <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_L_25_visual_pearl_5">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.03968254 0.02975</point>
+              <point>-0.062 0.02975</point>
+              <point>-0.062 0.01569</point>
+              <point>-0.03968254 0.02975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -1042,11 +2272,88 @@
           </inertia>
         </inertial>
         <visual name="wing_L_20_panel0_visual">
-          <pose>0 0 0 0 0 0</pose>
-          <geometry><box><size>0.145 0.08 0.012</size></box></geometry>
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 -0.0009</point>
+              <point>0.01083333 -0.03975</point>
+              <point>0.0725 -0.03975</point>
+              <point>0.0725 -0.0009</point>
+            </polyline></geometry>
           <material>
-            <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_20_panel0_visual_navy_2">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 -0.0009</point>
+              <point>0.0725 0.03975</point>
+              <point>0.05448413 0.03975</point>
+              <point>-0.07170635 -0.03975</point>
+              <point>0.01083333 -0.03975</point>
+              <point>0.0725 -0.0009</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_20_panel0_visual_pearl_3">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.05448413 0.03975</point>
+              <point>0.03861111 0.03975</point>
+              <point>-0.07225 -0.0300925</point>
+              <point>-0.07225 -0.03975</point>
+              <point>-0.07170635 -0.03975</point>
+              <point>0.05448413 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_20_panel0_visual_orange_4">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.03861111 0.03975</point>
+              <point>0.01480159 0.03975</point>
+              <point>-0.07225 -0.0150925</point>
+              <point>-0.07225 -0.0300925</point>
+              <point>0.03861111 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.7448 0.0912 0.01216 1</ambient>
+            <diffuse>0.98 0.12 0.016 1</diffuse>
+            <specular>0.1300192 0.0792448 0.07310464 1</specular>
+            <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_20_panel0_visual_pearl_5">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.01480159 0.03975</point>
+              <point>-0.07225 0.03975</point>
+              <point>-0.07225 -0.0150925</point>
+              <point>0.01480159 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
           </material>
         </visual>
         <collision name="wing_L_20_panel0_collision">
@@ -1089,11 +2396,54 @@
           </inertia>
         </inertial>
         <visual name="ail_L_20_visual">
-          <pose>-0.031 0 0 0 0 0</pose>
-          <geometry><box><size>0.062 0.08 0.008</size></box></geometry>
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.00055 -0.0305965</point>
+              <point>-0.01507937 -0.03975</point>
+              <point>-0.00055 -0.03975</point>
+              <point>-0.00055 -0.0305965</point>
+            </polyline></geometry>
           <material>
-            <ambient>0.76 0.19 0.07 1</ambient>
-            <diffuse>0.76 0.19 0.07 1</diffuse>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_L_20_visual_orange_2">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.00055 -0.0305965</point>
+              <point>-0.00055 -0.0155965</point>
+              <point>-0.03888889 -0.03975</point>
+              <point>-0.01507937 -0.03975</point>
+              <point>-0.00055 -0.0305965</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.7448 0.0912 0.01216 1</ambient>
+            <diffuse>0.98 0.12 0.016 1</diffuse>
+            <specular>0.1300192 0.0792448 0.07310464 1</specular>
+            <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_L_20_visual_pearl_3">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.00055 -0.0155965</point>
+              <point>-0.00055 0.03975</point>
+              <point>-0.062 0.03975</point>
+              <point>-0.062 -0.03975</point>
+              <point>-0.03888889 -0.03975</point>
+              <point>-0.00055 -0.0155965</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -1172,11 +2522,71 @@
           </inertia>
         </inertial>
         <visual name="wing_L_15_panel0_visual">
-          <pose>0 1.11022e-16 0 0 0 0</pose>
-          <geometry><box><size>0.145 0.08 0.012</size></box></geometry>
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 -0.0289</point>
+              <point>0.05527778 -0.03975</point>
+              <point>0.0725 -0.03975</point>
+              <point>0.0725 -0.0289</point>
+            </polyline></geometry>
           <material>
-            <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_15_panel0_visual_pearl_2">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 -0.0289</point>
+              <point>0.0725 -0.0189</point>
+              <point>0.03940476 -0.03975</point>
+              <point>0.05527778 -0.03975</point>
+              <point>0.0725 -0.0289</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_15_panel0_visual_orange_3">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 -0.0189</point>
+              <point>0.0725 -0.0039</point>
+              <point>0.01559524 -0.03975</point>
+              <point>0.03940476 -0.03975</point>
+              <point>0.0725 -0.0189</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.7448 0.0912 0.01216 1</ambient>
+            <diffuse>0.98 0.12 0.016 1</diffuse>
+            <specular>0.1300192 0.0792448 0.07310464 1</specular>
+            <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_15_panel0_visual_pearl_4">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 -0.0039</point>
+              <point>0.0725 0.03975</point>
+              <point>-0.07225 0.03975</point>
+              <point>-0.07225 -0.03975</point>
+              <point>0.01559524 -0.03975</point>
+              <point>0.0725 -0.0039</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
           </material>
         </visual>
         <collision name="wing_L_15_panel0_collision">
@@ -1219,11 +2629,20 @@
           </inertia>
         </inertial>
         <visual name="ail_L_15_visual">
-          <pose>-0.031 0 0 0 0 0</pose>
-          <geometry><box><size>0.062 0.084 0.008</size></box></geometry>
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.00055 0.04175</point>
+              <point>-0.062 0.04175</point>
+              <point>-0.062 -0.04175</point>
+              <point>-0.00055 -0.04175</point>
+              <point>-0.00055 0.04175</point>
+            </polyline></geometry>
           <material>
-            <ambient>0.76 0.19 0.07 1</ambient>
-            <diffuse>0.76 0.19 0.07 1</diffuse>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -1302,11 +2721,110 @@
           </inertia>
         </inertial>
         <visual name="wing_L_10_panel0_visual">
-          <pose>0 0 0 0 0 0</pose>
-          <geometry><box><size>0.207 0.16 0.012</size></box></geometry>
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.04125 -0.0756</point>
+              <point>-0.04125 -0.07975</point>
+              <point>0.1035 -0.07975</point>
+              <point>0.1035 -0.0756</point>
+              <point>-0.04125 -0.0756</point>
+            </polyline></geometry>
           <material>
-            <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_10_panel0_visual_pearl_2">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.1035 0.001</point>
+              <point>-0.1035 -0.0756</point>
+              <point>0.1035 -0.0756</point>
+              <point>0.1035 0.001</point>
+              <point>-0.1035 0.001</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_10_panel0_visual_navy_3">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.1035 0.012</point>
+              <point>-0.1035 0.001</point>
+              <point>0.1035 0.001</point>
+              <point>0.1035 0.012</point>
+              <point>-0.1035 0.012</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_10_panel0_visual_pearl_4">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.1035 0.026</point>
+              <point>-0.1035 0.012</point>
+              <point>0.1035 0.012</point>
+              <point>0.1035 0.026</point>
+              <point>-0.1035 0.026</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_L_10_panel0_visual_orange_5">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.1035 0.026</point>
+              <point>0.1035 0.026</point>
+              <point>0.1035 0.032</point>
+              <point>0.1025 0.045</point>
+              <point>0.0985 0.056</point>
+              <point>0.0915 0.066</point>
+              <point>0.0835 0.073</point>
+              <point>0.0695 0.079</point>
+              <point>0.0575 0.08</point>
+              <point>-0.0565 0.08</point>
+              <point>-0.0715 0.078</point>
+              <point>-0.0855 0.072</point>
+              <point>-0.0955 0.063</point>
+              <point>-0.1015 0.05</point>
+              <point>-0.1035 0.036</point>
+              <point>-0.1035 0.026</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.7448 0.0912 0.01216 1</ambient>
+            <diffuse>0.98 0.12 0.016 1</diffuse>
+            <specular>0.1300192 0.0792448 0.07310464 1</specular>
+            <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="navigation_lens">
+          <pose degrees="true">0.0455 0.0761 0.0045 0 0 0</pose>
+          <geometry><ellipsoid><radii>0.0108 0.0039 0.003</radii></ellipsoid></geometry>
+          <material>
+            <ambient>0.4788 0.00608 0.00912 1</ambient>
+            <diffuse>0.63 0.008 0.012 1</diffuse>
+            <specular>0.1446956 0.09610496 0.09641744 1</specular>
+            <emissive>0.1134 0.00144 0.00216 1</emissive>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.22</roughness></metal></pbr>
           </material>
         </visual>
         <collision name="wing_L_10_panel0_collision">
@@ -1349,11 +2867,37 @@
           </inertia>
         </inertial>
         <visual name="wing_R_25_panel0_visual">
-          <pose>-0.031 0.03 0 0 0 0</pose>
-          <geometry><box><size>0.207 0.02 0.012</size></box></geometry>
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 0.03975</point>
+              <point>-0.11615079 0.03975</point>
+              <point>-0.08519841 0.02025</point>
+              <point>0.0725 0.02025</point>
+              <point>0.0725 0.03975</point>
+            </polyline></geometry>
           <material>
-            <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_25_panel0_visual_navy_2">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.11615079 0.03975</point>
+              <point>-0.1345 0.03975</point>
+              <point>-0.1345 0.02025</point>
+              <point>-0.08519841 0.02025</point>
+              <point>-0.11615079 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
           </material>
         </visual>
         <collision name="wing_R_25_panel0_collision">
@@ -1361,11 +2905,37 @@
           <geometry><box><size>0.207 0.018 0.012</size></box></geometry>
         </collision>
         <visual name="wing_R_25_panel1_visual">
-          <pose>0 -0.01 0 0 0 0</pose>
-          <geometry><box><size>0.145 0.06 0.012</size></box></geometry>
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 0.01975</point>
+              <point>-0.07225 0.01975</point>
+              <point>-0.07225 0.0120925</point>
+              <point>0.01003968 -0.03975</point>
+              <point>0.0725 -0.03975</point>
+              <point>0.0725 0.01975</point>
+            </polyline></geometry>
           <material>
-            <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_25_panel1_visual_navy_2">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.07225 0.0120925</point>
+              <point>-0.07225 -0.03975</point>
+              <point>0.01003968 -0.03975</point>
+              <point>-0.07225 0.0120925</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
           </material>
         </visual>
         <collision name="wing_R_25_panel1_collision">
@@ -1408,11 +2978,88 @@
           </inertia>
         </inertial>
         <visual name="ail_R_25_visual">
-          <pose>-0.031 0 0 0 0 0</pose>
-          <geometry><box><size>0.062 0.06 0.008</size></box></geometry>
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.00055 0.02975</point>
+              <point>-0.01190476 0.02975</point>
+              <point>-0.00055 0.0225965</point>
+              <point>-0.00055 0.02975</point>
+            </polyline></geometry>
           <material>
-            <ambient>0.76 0.19 0.07 1</ambient>
-            <diffuse>0.76 0.19 0.07 1</diffuse>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_R_25_visual_navy_2">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.01190476 0.02975</point>
+              <point>-0.062 0.02975</point>
+              <point>-0.062 0.00931</point>
+              <point>-0.00055 -0.0294035</point>
+              <point>-0.00055 0.0225965</point>
+              <point>-0.01190476 0.02975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_R_25_visual_pearl_3">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.062 0.00931</point>
+              <point>-0.062 -0.00069</point>
+              <point>-0.01587302 -0.02975</point>
+              <point>-0.00055 -0.02975</point>
+              <point>-0.00055 -0.0294035</point>
+              <point>-0.062 0.00931</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_R_25_visual_orange_4">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.062 -0.00069</point>
+              <point>-0.062 -0.01569</point>
+              <point>-0.03968254 -0.02975</point>
+              <point>-0.01587302 -0.02975</point>
+              <point>-0.062 -0.00069</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.7448 0.0912 0.01216 1</ambient>
+            <diffuse>0.98 0.12 0.016 1</diffuse>
+            <specular>0.1300192 0.0792448 0.07310464 1</specular>
+            <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_R_25_visual_pearl_5">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.062 -0.01569</point>
+              <point>-0.062 -0.02975</point>
+              <point>-0.03968254 -0.02975</point>
+              <point>-0.062 -0.01569</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -1491,11 +3138,88 @@
           </inertia>
         </inertial>
         <visual name="wing_R_20_panel0_visual">
-          <pose>0 0 0 0 0 0</pose>
-          <geometry><box><size>0.145 0.08 0.012</size></box></geometry>
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 0.03975</point>
+              <point>0.01083333 0.03975</point>
+              <point>0.0725 0.0009</point>
+              <point>0.0725 0.03975</point>
+            </polyline></geometry>
           <material>
-            <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_20_panel0_visual_navy_2">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.01083333 0.03975</point>
+              <point>-0.07170635 0.03975</point>
+              <point>0.05448413 -0.03975</point>
+              <point>0.0725 -0.03975</point>
+              <point>0.0725 0.0009</point>
+              <point>0.01083333 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_20_panel0_visual_pearl_3">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.07170635 0.03975</point>
+              <point>-0.07225 0.03975</point>
+              <point>-0.07225 0.0300925</point>
+              <point>0.03861111 -0.03975</point>
+              <point>0.05448413 -0.03975</point>
+              <point>-0.07170635 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_20_panel0_visual_orange_4">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.07225 0.0300925</point>
+              <point>-0.07225 0.0150925</point>
+              <point>0.01480159 -0.03975</point>
+              <point>0.03861111 -0.03975</point>
+              <point>-0.07225 0.0300925</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.7448 0.0912 0.01216 1</ambient>
+            <diffuse>0.98 0.12 0.016 1</diffuse>
+            <specular>0.1300192 0.0792448 0.07310464 1</specular>
+            <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_20_panel0_visual_pearl_5">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.07225 0.0150925</point>
+              <point>-0.07225 -0.03975</point>
+              <point>0.01480159 -0.03975</point>
+              <point>-0.07225 0.0150925</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
           </material>
         </visual>
         <collision name="wing_R_20_panel0_collision">
@@ -1538,11 +3262,54 @@
           </inertia>
         </inertial>
         <visual name="ail_R_20_visual">
-          <pose>-0.031 0 0 0 0 0</pose>
-          <geometry><box><size>0.062 0.08 0.008</size></box></geometry>
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.00055 0.03975</point>
+              <point>-0.01507937 0.03975</point>
+              <point>-0.00055 0.0305965</point>
+              <point>-0.00055 0.03975</point>
+            </polyline></geometry>
           <material>
-            <ambient>0.76 0.19 0.07 1</ambient>
-            <diffuse>0.76 0.19 0.07 1</diffuse>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_R_20_visual_orange_2">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.01507937 0.03975</point>
+              <point>-0.03888889 0.03975</point>
+              <point>-0.00055 0.0155965</point>
+              <point>-0.00055 0.0305965</point>
+              <point>-0.01507937 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.7448 0.0912 0.01216 1</ambient>
+            <diffuse>0.98 0.12 0.016 1</diffuse>
+            <specular>0.1300192 0.0792448 0.07310464 1</specular>
+            <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="ail_R_20_visual_pearl_3">
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.03888889 0.03975</point>
+              <point>-0.062 0.03975</point>
+              <point>-0.062 -0.03975</point>
+              <point>-0.00055 -0.03975</point>
+              <point>-0.00055 0.0155965</point>
+              <point>-0.03888889 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -1621,11 +3388,71 @@
           </inertia>
         </inertial>
         <visual name="wing_R_15_panel0_visual">
-          <pose>0 -1.11022e-16 0 0 0 0</pose>
-          <geometry><box><size>0.145 0.08 0.012</size></box></geometry>
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.0725 0.03975</point>
+              <point>0.05527778 0.03975</point>
+              <point>0.0725 0.0289</point>
+              <point>0.0725 0.03975</point>
+            </polyline></geometry>
           <material>
-            <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_15_panel0_visual_pearl_2">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.05527778 0.03975</point>
+              <point>0.03940476 0.03975</point>
+              <point>0.0725 0.0189</point>
+              <point>0.0725 0.0289</point>
+              <point>0.05527778 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_15_panel0_visual_orange_3">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.03940476 0.03975</point>
+              <point>0.01559524 0.03975</point>
+              <point>0.0725 0.0039</point>
+              <point>0.0725 0.0189</point>
+              <point>0.03940476 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.7448 0.0912 0.01216 1</ambient>
+            <diffuse>0.98 0.12 0.016 1</diffuse>
+            <specular>0.1300192 0.0792448 0.07310464 1</specular>
+            <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_15_panel0_visual_pearl_4">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.01559524 0.03975</point>
+              <point>-0.07225 0.03975</point>
+              <point>-0.07225 -0.03975</point>
+              <point>0.0725 -0.03975</point>
+              <point>0.0725 0.0039</point>
+              <point>0.01559524 0.03975</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
           </material>
         </visual>
         <collision name="wing_R_15_panel0_collision">
@@ -1668,11 +3495,20 @@
           </inertia>
         </inertial>
         <visual name="ail_R_15_visual">
-          <pose>-0.031 0 0 0 0 0</pose>
-          <geometry><box><size>0.062 0.084 0.008</size></box></geometry>
+          <pose degrees="true">0 0 -0.004 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.008</height>
+              <point>-0.00055 0.04175</point>
+              <point>-0.062 0.04175</point>
+              <point>-0.062 -0.04175</point>
+              <point>-0.00055 -0.04175</point>
+              <point>-0.00055 0.04175</point>
+            </polyline></geometry>
           <material>
-            <ambient>0.76 0.19 0.07 1</ambient>
-            <diffuse>0.76 0.19 0.07 1</diffuse>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
           </material>
         </visual>
       </link>
@@ -1751,11 +3587,110 @@
           </inertia>
         </inertial>
         <visual name="wing_R_10_panel0_visual">
-          <pose>0 0 0 0 0 0</pose>
-          <geometry><box><size>0.207 0.16 0.012</size></box></geometry>
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.1035 0.0756</point>
+              <point>0.1035 0.07975</point>
+              <point>-0.04125 0.07975</point>
+              <point>-0.04125 0.0756</point>
+              <point>0.1035 0.0756</point>
+            </polyline></geometry>
           <material>
-            <diffuse>0.9 0.9 0.9 1</diffuse>
-          <ambient>0.9 0.9 0.9 1</ambient>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_10_panel0_visual_pearl_2">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.1035 -0.001</point>
+              <point>0.1035 0.0756</point>
+              <point>-0.1035 0.0756</point>
+              <point>-0.1035 -0.001</point>
+              <point>0.1035 -0.001</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_10_panel0_visual_navy_3">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.1035 -0.012</point>
+              <point>0.1035 -0.001</point>
+              <point>-0.1035 -0.001</point>
+              <point>-0.1035 -0.012</point>
+              <point>0.1035 -0.012</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.00912 0.03268 0.0722 1</ambient>
+            <diffuse>0.012 0.043 0.095 1</diffuse>
+            <specular>0.09641744 0.09883916 0.1029014 1</specular>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.37</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_10_panel0_visual_pearl_4">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>0.1035 -0.026</point>
+              <point>0.1035 -0.012</point>
+              <point>-0.1035 -0.012</point>
+              <point>-0.1035 -0.026</point>
+              <point>0.1035 -0.026</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.6688 0.6764 0.6536 1</ambient>
+            <diffuse>0.88 0.89 0.86 1</diffuse>
+            <specular>0.1441704 0.1448562 0.1427988 1</specular>
+            <pbr><metal><metalness>0.08</metalness><roughness>0.39</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="wing_R_10_panel0_visual_orange_5">
+          <pose degrees="true">0 0 -0.006 0 0 0</pose>
+          <geometry><polyline>
+              <height>0.012</height>
+              <point>-0.1035 -0.036</point>
+              <point>-0.1015 -0.05</point>
+              <point>-0.0955 -0.063</point>
+              <point>-0.0855 -0.072</point>
+              <point>-0.0715 -0.078</point>
+              <point>-0.0565 -0.08</point>
+              <point>0.0575 -0.08</point>
+              <point>0.0695 -0.079</point>
+              <point>0.0835 -0.073</point>
+              <point>0.0915 -0.066</point>
+              <point>0.0985 -0.056</point>
+              <point>0.1025 -0.045</point>
+              <point>0.1035 -0.032</point>
+              <point>0.1035 -0.026</point>
+              <point>-0.1035 -0.026</point>
+              <point>-0.1035 -0.036</point>
+            </polyline></geometry>
+          <material>
+            <ambient>0.7448 0.0912 0.01216 1</ambient>
+            <diffuse>0.98 0.12 0.016 1</diffuse>
+            <specular>0.1300192 0.0792448 0.07310464 1</specular>
+            <pbr><metal><metalness>0.04</metalness><roughness>0.36</roughness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="navigation_lens">
+          <pose degrees="true">0.0455 -0.0761 0.0045 0 0 0</pose>
+          <geometry><ellipsoid><radii>0.0108 0.0039 0.003</radii></ellipsoid></geometry>
+          <material>
+            <ambient>0 0.3496 0.0988 1</ambient>
+            <diffuse>0 0.46 0.13 1</diffuse>
+            <specular>0.09548 0.1314152 0.1056356 1</specular>
+            <emissive>0 0.0828 0.0234 1</emissive>
+            <pbr><metal><metalness>0.12</metalness><roughness>0.22</roughness></metal></pbr>
           </material>
         </visual>
         <collision name="wing_R_10_panel0_collision">
